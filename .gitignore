@@ -1,0 +1,76 @@
+
+# ==============================
+# Environment variables & secrets
+# ==============================
+.env
+.env.*
+!.env.example
+
+# ==============================
+# Python
+# ==============================
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+*.egg-info/
+.venv/
+venv/
+env/
+
+# ==============================
+# Node.js / React / Vite
+# ==============================
+node_modules/
+frontend/node_modules/
+backend/node_modules/
+dist/
+build/
+.vite/
+
+# ==============================
+# MongoDB local database
+# ==============================
+storage/mongo/
+storage/mongo-data/
+*.lock
+mongod.log
+
+# ==============================
+# ChromaDB persistent data
+# ==============================
+storage/chroma/
+
+# ==============================
+# Uploaded documents (local data)
+# ==============================
+storage/uploads/*
+!storage/uploads/.gitkeep
+
+# ==============================
+# IDE
+# ==============================
+.vscode/
+.idea/
+*.suo
+*.user
+
+# ==============================
+# OS
+# ==============================
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ==============================
+# Logs and temporary files
+# ==============================
+*.log
+*.tmp
+*.bak

@@ -1,0 +1,16 @@
+Extract invoice data into a JSON object only. Do not infer or invent values.
+
+The object must contain:
+- invoice_number
+- invoice_date in YYYY-MM-DD or null
+- supplier_name
+- supplier_address
+- customer_name
+- currency
+- subtotal
+- tax
+- tax_rate
+- total
+- line_items with description, quantity, unit_price, and amount
+
+Use null for missing or uncertain fields. Preserve numeric values without currency symbols.
