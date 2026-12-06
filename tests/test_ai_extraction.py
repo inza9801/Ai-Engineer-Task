@@ -61,6 +61,28 @@ async def test_spreadsheet_rows_are_sent_to_ai_for_semantic_mapping(tmp_path, mo
     assert invoices[0].total == Decimal("1150")
 
 
+@pytest.mark.asyncio
+async def test_large_pdf_text_is_sent_to_ollama_in_bounded_chunks(tmp_path, monkeypatch):
+    seen_chunks = []
+
+    def fake_read_pdf_pages(_path):
+        return ["A" * 30000, "Second page"]
+
+    async def fake_ollama_extract(text):
+        seen_chunks.append(text)
+        return {"invoices": [{"invoice_number": text[0]}]}
+
+    monkeypatch.setattr(extraction_service, "read_pdf_pages", fake_read_pdf_pages)
+    monkeypatch.setattr(extraction_service, "ollama_extract", fake_ollama_extract)
+
+    invoices, source_type = await extraction_service.extract_invoice(tmp_path / "large.pdf")
+
+    assert source_type == "pdf"
+    assert len(seen_chunks) == 2
+    assert all(len(chunk) <= 30000 for chunk in seen_chunks)
+    assert [invoice.invoice_number for invoice in invoices] == ["A", "S"]
+
+
 def test_normalization_keeps_missing_values_null_and_marks_uncertainty():
     invoice = extraction_service.normalize_invoice({
         "invoice_number": None,

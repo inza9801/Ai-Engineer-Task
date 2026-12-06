@@ -34,20 +34,24 @@ def decimal_value(value):
         return None
 
 
-def read_pdf(path: Path) -> str:
-    parts = []
+def read_pdf_pages(path: Path) -> list[str]:
+    pages = []
     with fitz.open(path) as pdf:
         if pdf.needs_pass:
             raise ValueError("Password-protected PDFs are not supported")
         for page in pdf:
             text = page.get_text("text").strip()
             if text:
-                parts.append(text)
+                pages.append(text)
                 continue
             pix = page.get_pixmap(matrix=fitz.Matrix(2, 2), alpha=False)
             image = Image.frombytes("RGB", (pix.width, pix.height), pix.samples)
-            parts.append(pytesseract.image_to_string(image))
-    return "\n".join(parts)
+            pages.append(pytesseract.image_to_string(image))
+    return pages
+
+
+def read_pdf(path: Path) -> str:
+    return "\n".join(read_pdf_pages(path))
 
 
 def preprocess_image(image: Image.Image) -> Image.Image:

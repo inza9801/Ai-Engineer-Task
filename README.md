@@ -34,14 +34,21 @@ npm --prefix frontend install
 
 ## Run
 
-Terminal 1:
+Terminal 1 - API:
 
 ```powershell
 cd backend
 python -m uvicorn app.main:app --reload
 ```
 
-Terminal 2:
+Terminal 2 - background document worker:
+
+```powershell
+cd backend
+python -m app.core.worker
+```
+
+Terminal 3 - frontend:
 
 ```powershell
 cd frontend
@@ -49,10 +56,14 @@ npm run dev
 ```
 
 Open `http://localhost:5173`. API documentation is at `http://localhost:8000/docs`.
+Keep the worker running to process queued uploads; MongoDB stores the queue so
+uploads can be accepted by the API before OCR and AI extraction finish. Run one
+worker instance; it re-queues interrupted jobs when it starts.
 
 ## Processing design
 
-- Digital PDFs use PyMuPDF text extraction; scanned pages fall back to Tesseract OCR through `pytesseract`, page by page.
+- Digital PDFs use PyMuPDF text extraction; scanned pages fall back to Tesseract OCR through `pytesseract`, page by page. PDF pages are sent to Ollama in bounded text chunks so large files are not silently truncated to the first 30,000 characters.
+- Uploads are streamed to disk and queued in MongoDB. A separate worker process claims queued documents and performs OCR, AI extraction, validation, and indexing without blocking API requests.
 - OCR images are EXIF-corrected, converted to grayscale, enlarged when small, contrast-adjusted, denoised, and deskewed when the text-line alignment improves.
 - OCR text and serialized CSV/XLS/XLSX contents are sent to Ollama for semantic extraction into one invoice schema; workbook sheets can produce separate invoices.
 - The extraction prompt maps alternate labels (for example Vendor, Bill Ref, VAT, and Gross), preserves missing values as `null`, and marks uncertain fields for review.
@@ -80,7 +91,7 @@ Open `http://localhost:5173`. API documentation is at `http://localhost:8000/doc
 
 ```powershell
 cd backend
-python -m pytest -q
+python -m pytest -q ..\tests
 ```
 
 ChromaDB's local persistent files are stored under `storage/chroma/` by default. Set `CHROMA_DIR` to override that location.

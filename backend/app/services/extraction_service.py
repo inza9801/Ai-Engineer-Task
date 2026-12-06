@@ -10,6 +10,7 @@ from app.schemas.invoice import Invoice, LineItem
 from app.services.document_service import (
     decimal_value,
     extract_text,
+    read_pdf_pages,
     read_spreadsheet_text,
 )
 
@@ -136,17 +137,62 @@ def extract_invoice_objects(result: dict) -> list[dict]:
     return invoices
 
 
+def chunk_pdf_pages(pages: list[str], max_chars: int = 30000) -> list[str]:
+    if max_chars < 1:
+        raise ValueError("max_chars must be positive")
+
+    chunks = []
+    current_parts = []
+    current_size = 0
+
+    for page in pages:
+        remaining = page.strip()
+        while remaining:
+            separator_size = 2 if current_parts else 0
+            available = max_chars - current_size - separator_size
+            if available <= 0:
+                chunks.append("\n\n".join(current_parts))
+                current_parts = []
+                current_size = 0
+                continue
+
+            part = remaining[:available]
+            current_parts.append(part)
+            current_size += len(part) + separator_size
+            remaining = remaining[len(part):]
+            if remaining:
+                chunks.append("\n\n".join(current_parts))
+                current_parts = []
+                current_size = 0
+
+    if current_parts:
+        chunks.append("\n\n".join(current_parts))
+    return chunks
+
+
 async def extract_invoice(path: Path) -> tuple[list[Invoice], str]:
     suffix = path.suffix.lower()
-    if suffix in {".csv", ".xlsx", ".xls"}:
+    if suffix == ".pdf":
+        chunks = chunk_pdf_pages(read_pdf_pages(path))
+        source_type = "pdf"
+    elif suffix in {".csv", ".xlsx", ".xls"}:
         text, source_type = read_spreadsheet_text(path), "spreadsheet"
+        chunks = [text]
     else:
         text, source_type = extract_text(path)
         if source_type == "unsupported":
             raise ValueError(f"Unsupported file type: {suffix or 'no extension'}")
+        chunks = [text]
 
-    if not text.strip():
+    if not any(chunk.strip() for chunk in chunks):
         raise ValueError("No readable document text was extracted")
 
-    result = await ollama_extract(text)
-    return [normalize_invoice(item) for item in extract_invoice_objects(result)], source_type
+    invoices = []
+    for chunk in chunks:
+        if chunk.strip():
+            result = await ollama_extract(chunk)
+            invoices.extend(
+                normalize_invoice(item)
+                for item in extract_invoice_objects(result)
+            )
+    return invoices, source_type

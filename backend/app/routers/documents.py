@@ -1,4 +1,3 @@
-import asyncio
 import hashlib
 import html
 import io
@@ -18,7 +17,6 @@ from PIL import Image, ImageOps
 
 from app.core.config import UPLOAD_DIR
 from app.core.database import documents, invoices, processing_history
-from app.services.worker_service import process_document
 
 
 router = APIRouter(prefix="/api/documents", tags=["documents"])
@@ -185,26 +183,34 @@ async def upload(files: list[UploadFile] = File(...)):
     for file in files:
         filename = file.filename or "unnamed"
         suffix = "." + filename.rsplit(".", 1)[-1].lower() if "." in filename else ""
-        content = await file.read()
         failure = None
         if suffix not in ALLOWED:
             failure = f"Unsupported file type: {suffix or 'no extension'}"
-        elif not content:
-            failure = "Uploaded file is empty"
-        digest = hashlib.sha256(content).hexdigest()
-        existing = await documents.find_one({"sha256": digest})
-        if existing:
-            uploaded.append({"id": str(existing["_id"]), "filename": filename, "duplicate_file": True})
-            continue
 
         stored_name = f"{uuid.uuid4().hex}{suffix}"
         path = UPLOAD_DIR / stored_name
-        path.write_bytes(content)
+        hasher = hashlib.sha256()
+        size_bytes = 0
+        with path.open("wb") as stored_file:
+            while content := await file.read(1024 * 1024):
+                stored_file.write(content)
+                hasher.update(content)
+                size_bytes += len(content)
+        if not size_bytes and failure is None:
+            failure = "Uploaded file is empty"
+
+        digest = hasher.hexdigest()
+        existing = await documents.find_one({"sha256": digest})
+        if existing:
+            path.unlink()
+            uploaded.append({"id": str(existing["_id"]), "filename": filename, "duplicate_file": True})
+            continue
+
         now = datetime.now(timezone.utc)
         document = {
             "filename": filename,
             "file_type": suffix.lstrip("."),
-            "size_bytes": len(content),
+            "size_bytes": size_bytes,
             "sha256": digest,
             "storage_path": str(path),
             "status": "failed" if failure else "queued",
@@ -225,8 +231,6 @@ async def upload(files: list[UploadFile] = File(...)):
                 "finished_at": now,
                 "error": failure,
             })
-        else:
-            asyncio.create_task(process_document(document_id))
         uploaded.append({
             "id": document_id,
             "filename": filename,
@@ -377,5 +381,4 @@ async def reprocess(document_id: str):
         "validation_status": "pending_review",
         "failure": None,
     }})
-    asyncio.create_task(process_document(document_id))
     return {"id": document_id, "status": "queued"}

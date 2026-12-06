@@ -1,5 +1,5 @@
-import asyncio
 from io import BytesIO
+from pathlib import Path
 from types import SimpleNamespace
 
 import fitz
@@ -162,15 +162,10 @@ async def test_batch_upload_records_bad_files_and_still_queues_valid_files(tmp_p
 
     documents = FakeDocuments()
     history = FakeHistory()
-    queued = []
-
-    async def fake_process(document_id):
-        queued.append(document_id)
 
     monkeypatch.setattr(documents_router, "documents", documents)
     monkeypatch.setattr(documents_router, "processing_history", history)
     monkeypatch.setattr(documents_router, "UPLOAD_DIR", tmp_path)
-    monkeypatch.setattr(documents_router, "process_document", fake_process)
     files = [
         UploadFile(filename="unsupported.txt", file=BytesIO(b"data")),
         UploadFile(filename="empty.csv", file=BytesIO(b"")),
@@ -178,11 +173,12 @@ async def test_batch_upload_records_bad_files_and_still_queues_valid_files(tmp_p
     ]
 
     response = await documents_router.upload(files)
-    await asyncio.sleep(0)
 
     assert [item["status"] for item in documents.items] == ["failed", "failed", "queued"]
     assert [item["event"] for item in history.items] == ["processing_failed", "processing_failed"]
-    assert len(queued) == 1
+    assert documents.items[-1]["size_bytes"] == len(b"placeholder")
+    stored_path = tmp_path / Path(documents.items[-1]["storage_path"]).name
+    assert stored_path.read_bytes() == b"placeholder"
     assert response["accepted"] == 3
 
 
