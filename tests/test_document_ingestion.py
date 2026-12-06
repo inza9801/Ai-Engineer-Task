@@ -183,7 +183,18 @@ async def test_batch_upload_records_bad_files_and_still_queues_valid_files(tmp_p
 
 
 @pytest.mark.asyncio
-async def test_corrupt_document_failure_is_recorded(tmp_path, monkeypatch):
+@pytest.mark.parametrize(
+    ("filename", "content"),
+    [
+        ("corrupt.pdf", b"not a PDF"),
+        ("corrupt.png", b"not an image"),
+        ("corrupt.tiff", b"not a TIFF"),
+        ("corrupt.xlsx", b"not an Excel workbook"),
+        ("corrupt.xls", b"not an Excel workbook"),
+        ("corrupt.csv", b"\xff\xfe"),
+    ],
+)
+async def test_corrupt_document_failure_is_recorded(tmp_path, monkeypatch, filename, content):
     class FakeDocuments:
         def __init__(self, path, oid):
             self.path = path
@@ -203,8 +214,8 @@ async def test_corrupt_document_failure_is_recorded(tmp_path, monkeypatch):
         async def insert_one(self, item):
             self.items.append(item)
 
-    path = tmp_path / "corrupt.pdf"
-    path.write_bytes(b"damaged PDF")
+    path = tmp_path / filename
+    path.write_bytes(content)
     oid = ObjectId()
     documents = FakeDocuments(path, oid)
     history = FakeHistory()

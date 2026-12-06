@@ -188,12 +188,16 @@ def read_spreadsheet_text(path: Path) -> str:
         frame = pd.read_csv(path, dtype=str, keep_default_na=False)
         return frame.to_csv(index=False)
 
+    return "\n\n".join(text for _, text in read_spreadsheet_sheets(path))
+
+
+def read_spreadsheet_sheets(path: Path) -> list[tuple[str, str]]:
     sheets = pd.read_excel(path, sheet_name=None, header=None, dtype=str)
-    return "\n\n".join(
-        f"WORKSHEET: {name}\n{frame.to_csv(index=False, header=False)}"
+    return [
+        (str(name), f"WORKSHEET: {name}\n{frame.to_csv(index=False, header=False)}")
         for name, frame in sheets.items()
         if not frame.dropna(how="all").empty
-    )
+    ]
 
 
 def extract_text(path: Path) -> tuple[str, str]:

@@ -92,7 +92,8 @@ async def process_document(document_id: str):
     try:
         path = Path(document["storage_path"])
         extracted, source_type = await extract_invoice(path)
-        extracted = deduplicate_extracted_invoices(extracted)
+        if path.suffix.lower() not in {".pdf", ".xls", ".xlsx"}:
+            extracted = deduplicate_extracted_invoices(extracted)
         if not extracted:
             raise ValueError("No extractable invoice record found")
 

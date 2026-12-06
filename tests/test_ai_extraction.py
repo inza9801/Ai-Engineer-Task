@@ -62,15 +62,15 @@ async def test_spreadsheet_rows_are_sent_to_ai_for_semantic_mapping(tmp_path, mo
 
 
 @pytest.mark.asyncio
-async def test_large_pdf_text_is_sent_to_ollama_in_bounded_chunks(tmp_path, monkeypatch):
-    seen_chunks = []
+async def test_hundred_pdf_pages_are_extracted_as_hundred_invoices(tmp_path, monkeypatch):
+    seen_pages = []
 
     def fake_read_pdf_pages(_path):
-        return ["A" * 30000, "Second page"]
+        return [f"PDF Invoice {number}" for number in range(1, 101)]
 
-    async def fake_ollama_extract(text):
-        seen_chunks.append(text)
-        return {"invoices": [{"invoice_number": text[0]}]}
+    async def fake_ollama_extract(text, *, single_invoice=False):
+        seen_pages.append((text, single_invoice))
+        return {"invoices": [{"invoice_number": text.removeprefix("PDF Invoice ")}]}
 
     monkeypatch.setattr(extraction_service, "read_pdf_pages", fake_read_pdf_pages)
     monkeypatch.setattr(extraction_service, "ollama_extract", fake_ollama_extract)
@@ -78,9 +78,74 @@ async def test_large_pdf_text_is_sent_to_ollama_in_bounded_chunks(tmp_path, monk
     invoices, source_type = await extraction_service.extract_invoice(tmp_path / "large.pdf")
 
     assert source_type == "pdf"
-    assert len(seen_chunks) == 2
-    assert all(len(chunk) <= 30000 for chunk in seen_chunks)
-    assert [invoice.invoice_number for invoice in invoices] == ["A", "S"]
+    assert len(seen_pages) == len(invoices) == 100
+    assert all(single_invoice for _, single_invoice in seen_pages)
+    assert [invoice.invoice_number for invoice in invoices] == [
+        str(number) for number in range(1, 101)
+    ]
+
+
+@pytest.mark.asyncio
+async def test_each_excel_worksheet_is_extracted_as_one_invoice(tmp_path, monkeypatch):
+    workbook_path = tmp_path / "multiple-invoices.xlsx"
+    with pd.ExcelWriter(workbook_path, engine="openpyxl") as writer:
+        for number in range(1, 101):
+            pd.DataFrame([
+                ["Invoice Number", f"INV-{number:03}"],
+                ["Total", number * 10],
+            ]).to_excel(
+                writer,
+                sheet_name=f"Invoice {number}",
+                header=False,
+                index=False,
+            )
+
+    calls = []
+
+    async def fake_ollama_extract(text, *, single_invoice=False):
+        calls.append((text, single_invoice))
+        invoice_number = re.search(r"INV-\d{3}", text).group()
+        return {"invoices": [{"invoice_number": invoice_number}]}
+
+    monkeypatch.setattr(extraction_service, "ollama_extract", fake_ollama_extract)
+
+    invoices, source_type = await extraction_service.extract_invoice(workbook_path)
+
+    assert source_type == "spreadsheet"
+    assert len(calls) == len(invoices) == 100
+    assert all(single_invoice for _, single_invoice in calls)
+    assert [invoice.invoice_number for invoice in invoices] == [
+        f"INV-{number:03}" for number in range(1, 101)
+    ]
+
+
+@pytest.mark.asyncio
+async def test_pdf_page_must_return_exactly_one_invoice(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        extraction_service,
+        "read_pdf_pages",
+        lambda _path: ["First invoice", "Second invoice"],
+    )
+
+    async def fake_ollama_extract(_text, *, single_invoice=False):
+        return {"invoices": []}
+
+    monkeypatch.setattr(extraction_service, "ollama_extract", fake_ollama_extract)
+
+    with pytest.raises(ValueError, match="PDF page 1: expected exactly one invoice"):
+        await extraction_service.extract_invoice(tmp_path / "multiple.pdf")
+
+
+@pytest.mark.asyncio
+async def test_oversized_pdf_page_fails_with_page_number(tmp_path, monkeypatch):
+    monkeypatch.setattr(
+        extraction_service,
+        "read_pdf_pages",
+        lambda _path: ["x" * 30001],
+    )
+
+    with pytest.raises(ValueError, match="PDF page 1: Invoice text exceeds"):
+        await extraction_service.extract_invoice(tmp_path / "oversized.pdf")
 
 
 def test_normalization_keeps_missing_values_null_and_marks_uncertainty():

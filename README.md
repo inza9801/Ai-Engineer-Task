@@ -62,10 +62,10 @@ worker instance; it re-queues interrupted jobs when it starts.
 
 ## Processing design
 
-- Digital PDFs use PyMuPDF text extraction; scanned pages fall back to Tesseract OCR through `pytesseract`, page by page. PDF pages are sent to Ollama in bounded text chunks so large files are not silently truncated to the first 30,000 characters.
+- Digital PDFs use PyMuPDF text extraction; scanned pages fall back to Tesseract OCR through `pytesseract`, page by page. Each non-empty PDF page and each non-empty Excel worksheet is sent to Ollama separately and must produce exactly one invoice. Inputs over 30,000 characters fail with a clear error instead of being silently truncated.
 - Uploads are streamed to disk and queued in MongoDB. A separate worker process claims queued documents and performs OCR, AI extraction, validation, and indexing without blocking API requests.
 - OCR images are EXIF-corrected, converted to grayscale, enlarged when small, contrast-adjusted, denoised, and deskewed when the text-line alignment improves.
-- OCR text and serialized CSV/XLS/XLSX contents are sent to Ollama for semantic extraction into one invoice schema; workbook sheets can produce separate invoices.
+- OCR text and serialized CSV contents are sent to Ollama for semantic extraction into one invoice schema; each non-empty XLS/XLSX worksheet is extracted as a separate invoice, while CSV files may contain multiple invoices.
 - The extraction prompt maps alternate labels (for example Vendor, Bill Ref, VAT, and Gross), preserves missing values as `null`, and marks uncertain fields for review.
 - Invalid, empty, unsupported, or password-protected documents are marked failed with an error and processing-history entry; failures are isolated per document so batch uploads continue.
 - Validation flags missing invoice fields, tax rate, and itemized lines, plus non-negative quantities and invoice tax, and positive subtotal, total, unit-price, and line-amount rules. Fractional quantities are allowed. Line-item multiplication, subtotals, totals, and tax rates are checked, and related invoice mismatches are stored for manual review.

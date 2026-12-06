@@ -11,6 +11,7 @@ from app.services.document_service import (
     decimal_value,
     extract_text,
     read_pdf_pages,
+    read_spreadsheet_sheets,
     read_spreadsheet_text,
 )
 
@@ -37,16 +38,29 @@ def parse_llm_json(raw: str) -> dict:
     return result
 
 
-async def ollama_extract(text: str) -> dict:
+async def ollama_extract(text: str, *, single_invoice: bool = False) -> dict:
+    if len(text) > 30000:
+        raise ValueError(
+            "Invoice text exceeds the 30000-character limit for a single AI "
+            "extraction request."
+        )
+    document_scope = (
+        "This input contains exactly one invoice from one PDF page or one "
+        "spreadsheet worksheet. Return exactly one invoice object in the invoices "
+        "array and do not combine it with other pages or worksheets.\n"
+        if single_invoice
+        else "A workbook or CSV can contain multiple invoices; return one invoice "
+        "object per identifiable invoice, and do not treat unrelated worksheets as "
+        "the same invoice.\n"
+    )
     prompt = (
         "You are an invoice information extraction system. Interpret the document "
         "semantically, including tables and alternate labels (for example Bill Ref "
         "means invoice_number, Vendor means supplier_name, Net Amount means subtotal, "
         "VAT means tax, and Gross means total). Apply the same output schema to PDFs, "
-        "images, CSV, XLS, and XLSX. A workbook can contain multiple invoices; return "
-        "one invoice object per identifiable invoice, and do not treat unrelated "
-        "worksheets as the same invoice.\n"
-        "Return a JSON object with exactly one key, invoices, containing an array of "
+        "images, CSV, XLS, and XLSX.\n"
+        + document_scope
+        + "Return a JSON object with exactly one key, invoices, containing an array of "
         "objects with exactly these keys: invoice_number, invoice_date, supplier_name, "
         "customer_name, subtotal, tax, tax_rate, total, currency, line_items, "
         "uncertain_fields. Each line item has description, quantity, unit_price, "
@@ -56,7 +70,7 @@ async def ollama_extract(text: str) -> dict:
         "that are ambiguous or partially read in uncertain_fields. Never calculate "
         "or infer a missing value. Preserve values and currency from the source. "
         "Tax rates may be any percentage; return them as a fraction (7.5% => 0.075). "
-        "Return valid JSON only.\n\nDOCUMENT:\n" + text[:30000]
+        "Return valid JSON only.\n\nDOCUMENT:\n" + text
     )
     async with httpx.AsyncClient(timeout=180) as client:
         response = await client.post(
@@ -137,62 +151,53 @@ def extract_invoice_objects(result: dict) -> list[dict]:
     return invoices
 
 
-def chunk_pdf_pages(pages: list[str], max_chars: int = 30000) -> list[str]:
-    if max_chars < 1:
-        raise ValueError("max_chars must be positive")
-
-    chunks = []
-    current_parts = []
-    current_size = 0
-
-    for page in pages:
-        remaining = page.strip()
-        while remaining:
-            separator_size = 2 if current_parts else 0
-            available = max_chars - current_size - separator_size
-            if available <= 0:
-                chunks.append("\n\n".join(current_parts))
-                current_parts = []
-                current_size = 0
-                continue
-
-            part = remaining[:available]
-            current_parts.append(part)
-            current_size += len(part) + separator_size
-            remaining = remaining[len(part):]
-            if remaining:
-                chunks.append("\n\n".join(current_parts))
-                current_parts = []
-                current_size = 0
-
-    if current_parts:
-        chunks.append("\n\n".join(current_parts))
-    return chunks
+async def extract_single_invoice(text: str, location: str) -> Invoice:
+    try:
+        result = await ollama_extract(text, single_invoice=True)
+        extracted = extract_invoice_objects(result)
+        if len(extracted) != 1:
+            raise ValueError(
+                f"expected exactly one invoice, but extraction returned "
+                f"{len(extracted)}."
+            )
+        return normalize_invoice(extracted[0])
+    except (httpx.HTTPError, ValueError) as exc:
+        raise ValueError(f"{location}: {exc}") from exc
 
 
 async def extract_invoice(path: Path) -> tuple[list[Invoice], str]:
     suffix = path.suffix.lower()
     if suffix == ".pdf":
-        chunks = chunk_pdf_pages(read_pdf_pages(path))
-        source_type = "pdf"
-    elif suffix in {".csv", ".xlsx", ".xls"}:
+        pages = read_pdf_pages(path)
+        if not any(page.strip() for page in pages):
+            raise ValueError("No readable document text was extracted")
+        invoices = [
+            await extract_single_invoice(page, f"PDF page {page_number}")
+            for page_number, page in enumerate(pages, start=1)
+            if page.strip()
+        ]
+        return invoices, "pdf"
+
+    if suffix in {".xlsx", ".xls"}:
+        sheets = read_spreadsheet_sheets(path)
+        if not sheets:
+            raise ValueError("The workbook contains no non-empty worksheets")
+        invoices = [
+            await extract_single_invoice(text, f"Worksheet '{name}'")
+            for name, text in sheets
+        ]
+        return invoices, "spreadsheet"
+
+    if suffix == ".csv":
         text, source_type = read_spreadsheet_text(path), "spreadsheet"
-        chunks = [text]
     else:
         text, source_type = extract_text(path)
         if source_type == "unsupported":
             raise ValueError(f"Unsupported file type: {suffix or 'no extension'}")
-        chunks = [text]
 
-    if not any(chunk.strip() for chunk in chunks):
+    if not text.strip():
         raise ValueError("No readable document text was extracted")
 
-    invoices = []
-    for chunk in chunks:
-        if chunk.strip():
-            result = await ollama_extract(chunk)
-            invoices.extend(
-                normalize_invoice(item)
-                for item in extract_invoice_objects(result)
-            )
+    result = await ollama_extract(text)
+    invoices = [normalize_invoice(item) for item in extract_invoice_objects(result)]
     return invoices, source_type
