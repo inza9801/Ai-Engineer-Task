@@ -1,0 +1,3798 @@
+{
+  "run_at_utc": "2026-12-06T18:09:48.351263+00:00",
+  "dataset_id": "docunexus-invoice-evaluation-v1",
+  "model": "qwen2.5:3b",
+  "automated_tests": {
+    "command": "python -m pytest -q tests",
+    "exit_code": 0,
+    "passed": true,
+    "summary": "55 passed, 3 warnings in 13.13s",
+    "output_file": "automated_test_results.txt"
+  },
+  "evaluation_wall_time_seconds": 1092.385,
+  "metrics": {
+    "document_count": 49,
+    "valid_document_count": 41,
+    "expected_failure_count": 8,
+    "valid_document_success_count": 41,
+    "valid_document_success_rate": 1.0,
+    "expected_failure_recognition_count": 8,
+    "expected_failure_recognition_rate": 1.0,
+    "overall_outcome_match_count": 49,
+    "overall_outcome_match_rate": 1.0,
+    "observed_failure_count": 8,
+    "observed_failure_rate": 0.16326530612244897,
+    "expected_invoice_count": 53,
+    "exact_invoice_count": 44,
+    "exact_invoice_rate": 0.8301886792452831,
+    "field_accuracy": {
+      "currency": {
+        "correct": 52,
+        "total": 53,
+        "accuracy": 0.9811320754716981
+      },
+      "customer_name": {
+        "correct": 50,
+        "total": 53,
+        "accuracy": 0.9433962264150944
+      },
+      "invoice_date": {
+        "correct": 52,
+        "total": 53,
+        "accuracy": 0.9811320754716981
+      },
+      "invoice_number": {
+        "correct": 49,
+        "total": 53,
+        "accuracy": 0.9245283018867925
+      },
+      "line_items.amount": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      },
+      "line_items.description": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      },
+      "line_items.quantity": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      },
+      "line_items.unit_price": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      },
+      "subtotal": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      },
+      "supplier_name": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      },
+      "tax": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      },
+      "tax_rate": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      },
+      "total": {
+        "correct": 53,
+        "total": 53,
+        "accuracy": 1.0
+      }
+    },
+    "overall_field_correct": 680,
+    "overall_field_total": 689,
+    "overall_field_accuracy": 0.9869375907111756,
+    "line_item_count_accuracy": 1.0,
+    "validation_error_metrics": {
+      "true_positives": 98,
+      "false_positives": 1,
+      "false_negatives": 2,
+      "precision": 0.98989898989899,
+      "recall": 0.98,
+      "f1": 0.9849246231155778
+    },
+    "processing_time_seconds": {
+      "total": 1092.244,
+      "mean_per_document": 22.291,
+      "median_per_document": 20.764,
+      "p95_per_document": 55.285,
+      "min_per_document": 0.0,
+      "max_per_document": 60.652
+    },
+    "duplicate_groups": {
+      "duplicate-alpha": {
+        "expected_copies": 6,
+        "all_copies_extracted": true,
+        "all_extracted_copies_match": true,
+        "filenames": [
+          "pdf_05_cross_format_duplicate.pdf",
+          "jpg_05_cross_format_duplicate.jpg",
+          "xlsx_05_cross_format_duplicate.xlsx",
+          "csv_05_cross_format_duplicate.csv",
+          "digital_multipage_pdf_02.pdf",
+          "multipage_excel_02.xlsx"
+        ]
+      },
+      "duplicate-beta": {
+        "expected_copies": 4,
+        "all_copies_extracted": true,
+        "all_extracted_copies_match": true,
+        "filenames": [
+          "png_05_cross_format_duplicate.png",
+          "tiff_05_cross_format_duplicate.tiff",
+          "xls_05_cross_format_duplicate.xls",
+          "scanned_multipage_pdf_02.pdf"
+        ]
+      }
+    }
+  },
+  "documents": [
+    {
+      "filename": "pdf_01_complete.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 40.342,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PDF-01_COMPLETE",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "pdf_02_missing1_tax_mismatch.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 21.276,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PDF-02_MISSING1_TAX_MISMATCH",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "pdf_03_missing2_line_mismatch.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 19.369,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PDF-03_MISSING2_LINE_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "pdf_04_missing3_total_mismatch.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 20.372,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PDF-04_MISSING3_TOTAL_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "pdf_05_cross_format_duplicate.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 22.077,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "DUP-ALPHA-001",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Common Sample Supplier Alpha",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "120.0",
+          "tax": "12.0",
+          "tax_rate": "0.1",
+          "total": "132.0",
+          "line_items": [
+            {
+              "description": "Alpha demonstration item",
+              "quantity": "3",
+              "unit_price": "40.0",
+              "amount": "120.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "jpg_01_complete.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 29.66,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-JPG-01_ COMPLETE",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "jpg_02_missing1_tax_mismatch.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 25.436,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-JPG-02_MISSING1_TAX_MISMATCH",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "jpg_03_missing2_line_mismatch.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 20.37,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-JPG-03_MISSING2_LINE_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "jpg_04_missing3_total_mismatch.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 20.145,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-JPG-04_MISSING3_TOTAL_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "jpg_05_cross_format_duplicate.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 22.702,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "DUP-ALPHA-001",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Common Sample Supplier Alpha",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "120.0",
+          "tax": "12.0",
+          "tax_rate": "0.1",
+          "total": "132.0",
+          "line_items": [
+            {
+              "description": "Alpha demonstration item",
+              "quantity": "3",
+              "unit_price": "40.0",
+              "amount": "120.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "png_01_complete.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 23.147,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PNG-01_ COMPLETE",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "png_02_missing1_tax_mismatch.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 22.506,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PNG-02_MISSING1_TAX_MISMATCH",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "png_03_missing2_line_mismatch.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 20.469,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PNG-03_MISSING2_LINE_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "png_04_missing3_total_mismatch.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 21.445,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PNG-04_MISSING3_TOTAL_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "png_05_cross_format_duplicate.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 25.419,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "DUP-BETA-001",
+          "invoice_date": "2026-02-11",
+          "supplier_name": "Common Sample Supplier Beta",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "250.0",
+          "tax": "25.0",
+          "tax_rate": "0.1",
+          "total": "275.0",
+          "line_items": [
+            {
+              "description": "Beta demonstration item",
+              "quantity": "5",
+              "unit_price": "50.0",
+              "amount": "250.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "tiff_01_complete.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 23.195,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-TIFF-01_ COMPLETE",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "tiff_02_missing1_tax_mismatch.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 22.477,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-TIFF-02_MISSING1_TAX_MISMATCH",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "tiff_03_missing2_line_mismatch.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 20.764,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-TIFF-03_MISSING2_LINE_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "tiff_04_missing3_total_mismatch.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 20.344,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-TIFF-04_MISSING3_TOTAL_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "tiff_05_cross_format_duplicate.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "image",
+      "duration_seconds": 22.833,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "DUP-BETA-001",
+          "invoice_date": "2026-02-11",
+          "supplier_name": "Common Sample Supplier Beta",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "250.0",
+          "tax": "25.0",
+          "tax_rate": "0.1",
+          "total": "275.0",
+          "line_items": [
+            {
+              "description": "Beta demonstration item",
+              "quantity": "5",
+              "unit_price": "50.0",
+              "amount": "250.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "image",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "xlsx_01_complete.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 24.016,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLSX-01_COMPLETE",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.00",
+          "tax": "10.00",
+          "tax_rate": "0.10",
+          "total": "110.00",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.00",
+              "amount": "100.00"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "xlsx_02_missing1_tax_mismatch.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 19.958,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLSX-02_MISSING1_TAX_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": false,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "xlsx_03_missing2_line_mismatch.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 18.8,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLSX-03_MISSING2_LINE_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "xlsx_04_missing3_total_mismatch.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 21.335,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLSX-04_MISSING3_TOTAL_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "xlsx_05_cross_format_duplicate.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 20.843,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "DUP-ALPHA-001",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Common Sample Supplier Alpha",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "120.0",
+          "tax": "12.0",
+          "tax_rate": "0.1",
+          "total": "132.0",
+          "line_items": [
+            {
+              "description": "Alpha demonstration item",
+              "quantity": "3",
+              "unit_price": "40.0",
+              "amount": "120.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "xls_01_complete.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 20.451,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLS-01_COMPLETE",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "xls_02_missing1_tax_mismatch.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 20.817,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLS-02_MISSING1_TAX_MISMATCH",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "xls_03_missing2_line_mismatch.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 17.879,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLS-03_MISSING2_LINE_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "xls_04_missing3_total_mismatch.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 18.557,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLS-04_MISSING3_TOTAL_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "xls_05_cross_format_duplicate.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 20.954,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "DUP-BETA-001",
+          "invoice_date": "2026-02-11",
+          "supplier_name": "Common Sample Supplier Beta",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "250.0",
+          "tax": "25.0",
+          "tax_rate": "0.1",
+          "total": "275.0",
+          "line_items": [
+            {
+              "description": "Beta demonstration item",
+              "quantity": "5",
+              "unit_price": "50.0",
+              "amount": "250.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "csv_01_complete.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 20.31,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-CSV-01_COMPLETE",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "CSV document",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "csv_02_missing1_tax_mismatch.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 18.973,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-CSV-02_MISSING1_TAX_MISMATCH",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "CSV document",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "csv_03_missing2_line_mismatch.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 20.697,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-CSV-03_MISSING2_LINE_MISMATCH",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Northwind Sample Supplies",
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "CSV document",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "csv_04_missing3_total_mismatch.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 19.572,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-CSV-04_MISSING3",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "CSV document",
+          "field_matches": {
+            "invoice_number": false,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "csv_05_cross_format_duplicate.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 1,
+      "actual_invoice_count": 1,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 19.814,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "DUP-ALPHA-001",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Common Sample Supplier Alpha",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "120.0",
+          "tax": "12.0",
+          "tax_rate": "0.1",
+          "total": "132.0",
+          "line_items": [
+            {
+              "description": "Alpha demonstration item",
+              "quantity": "3",
+              "unit_price": "40.0",
+              "amount": "120.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "CSV document",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        []
+      ]
+    },
+    {
+      "filename": "digital_multipage_pdf_01.pdf",
+      "file_format": "pdf",
+      "kind": "digital_multipage_pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 3,
+      "actual_invoice_count": 3,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 60.652,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PDF-MULTI-1-1",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-PDF-MULTI-1-2",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-PDF-MULTI-1-3",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "page 2",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "page 3",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": false,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ],
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ],
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "digital_multipage_pdf_02.pdf",
+      "file_format": "pdf",
+      "kind": "digital_multipage_pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 3,
+      "actual_invoice_count": 3,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 55.285,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-PDF-MULTI-2-1",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "DUP-ALPHA-001",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Common Sample Supplier Alpha",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "120.0",
+          "tax": "12.0",
+          "tax_rate": "0.1",
+          "total": "132.0",
+          "line_items": [
+            {
+              "description": "Alpha demonstration item",
+              "quantity": "3",
+              "unit_price": "40.0",
+              "amount": "120.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-PDF-MULTI-2-3",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "page 2",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "page 3",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "filename": "scanned_multipage_pdf_01.pdf",
+      "file_format": "pdf",
+      "kind": "scanned_multipage_pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 3,
+      "actual_invoice_count": 3,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 46.193,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-SCAN-MULTI-1-1",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-SCAN-MULTI-1-2",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-SCAN-MULTI-1-3",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "page 2",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "page 3",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ],
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ],
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "scanned_multipage_pdf_02.pdf",
+      "file_format": "pdf",
+      "kind": "scanned_multipage_pdf",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 3,
+      "actual_invoice_count": 3,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "pdf",
+      "duration_seconds": 56.628,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-SCAN-MULTI-2-1",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikxam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "DUP-BETA-001",
+          "invoice_date": "2026-02-11",
+          "supplier_name": "Common Sample Supplier Beta",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "250.0",
+          "tax": "25.0",
+          "tax_rate": "0.1",
+          "total": "275.0",
+          "line_items": [
+            {
+              "description": "Beta demonstration item",
+              "quantity": "5",
+              "unit_price": "50.0",
+              "amount": "250.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-SCAN-MULTI-2-3",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikxam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "page 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        },
+        {
+          "unit": "page 2",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "page 3",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": false,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": false
+        }
+      ],
+      "actual_validation_errors": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "filename": "multipage_excel_01.xlsx",
+      "file_format": "xlsx",
+      "kind": "multi_sheet_workbook",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 3,
+      "actual_invoice_count": 3,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 52.826,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLSX-MULTI-1-1",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "20.0",
+          "tax_rate": "0.1",
+          "total": "120.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-XLSX-MULTI-1-2",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": "USD",
+          "subtotal": "90.0",
+          "tax": "9.0",
+          "tax_rate": "0.1",
+          "total": "99.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "90.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-XLSX-MULTI-1-3",
+          "invoice_date": null,
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": null,
+          "currency": null,
+          "subtotal": "110.0",
+          "tax": "11.0",
+          "tax_rate": "0.1",
+          "total": "130.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "sheet Invoice 2",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "sheet Invoice 3",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "tax_rate_mismatch",
+            "field": "tax_rate",
+            "message": "Tax amount implies a rate of 20.0000%, but the extracted tax rate is 10.0%. Verify the rate and tax amount against the original."
+          }
+        ],
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "line_amount_mismatch",
+            "field": "line_items[1].amount",
+            "message": "Line item 1 amount does not equal quantity \u00d7 unit price: expected 100.00, extracted 90.00."
+          }
+        ],
+        [
+          {
+            "code": "missing_field",
+            "field": "invoice_date",
+            "message": "Invoice date is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "customer_name",
+            "message": "Customer name is missing. Verify it against the original document."
+          },
+          {
+            "code": "missing_field",
+            "field": "currency",
+            "message": "Currency is missing. Verify it against the original document."
+          },
+          {
+            "code": "subtotal_mismatch",
+            "field": "subtotal",
+            "message": "Subtotal does not match the sum of line-item amounts: expected 100.00, extracted 110.00."
+          },
+          {
+            "code": "total_mismatch",
+            "field": "total",
+            "message": "Total does not equal subtotal + tax: expected 121.00, extracted 130.00."
+          }
+        ]
+      ]
+    },
+    {
+      "filename": "multipage_excel_02.xlsx",
+      "file_format": "xlsx",
+      "kind": "multi_sheet_workbook",
+      "expected_status": "completed",
+      "actual_status": "completed",
+      "expected_invoice_count": 3,
+      "actual_invoice_count": 3,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": "spreadsheet",
+      "duration_seconds": 53.165,
+      "error": null,
+      "actual_invoices": [
+        {
+          "invoice_number": "EVAL-XLSX-MULTI-2-1",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "DUP-ALPHA-001",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Common Sample Supplier Alpha",
+          "customer_name": "Common Sample Customer",
+          "currency": "USD",
+          "subtotal": "120.0",
+          "tax": "12.0",
+          "tax_rate": "0.1",
+          "total": "132.0",
+          "line_items": [
+            {
+              "description": "Alpha demonstration item",
+              "quantity": "3",
+              "unit_price": "40.0",
+              "amount": "120.0"
+            }
+          ],
+          "uncertain_fields": []
+        },
+        {
+          "invoice_number": "EVAL-XLSX-MULTI-2-3",
+          "invoice_date": "2026-02-10",
+          "supplier_name": "Northwind Sample Supplies",
+          "customer_name": "Fabrikam Demo Buyer",
+          "currency": "USD",
+          "subtotal": "100.0",
+          "tax": "10.0",
+          "tax_rate": "0.1",
+          "total": "110.0",
+          "line_items": [
+            {
+              "description": "Demo Widget",
+              "quantity": "2",
+              "unit_price": "50.0",
+              "amount": "100.0"
+            }
+          ],
+          "uncertain_fields": []
+        }
+      ],
+      "invoice_comparisons": [
+        {
+          "unit": "sheet Invoice 1",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "sheet Invoice 2",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        },
+        {
+          "unit": "sheet Invoice 3",
+          "field_matches": {
+            "invoice_number": true,
+            "invoice_date": true,
+            "supplier_name": true,
+            "customer_name": true,
+            "subtotal": true,
+            "tax": true,
+            "tax_rate": true,
+            "total": true,
+            "currency": true,
+            "line_items.description": true,
+            "line_items.quantity": true,
+            "line_items.unit_price": true,
+            "line_items.amount": true
+          },
+          "line_item_count_matches": true,
+          "exact_match": true
+        }
+      ],
+      "actual_validation_errors": [
+        [],
+        [],
+        []
+      ]
+    },
+    {
+      "filename": "failure_corrupt.pdf",
+      "file_format": "pdf",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "expected_invoice_count": 0,
+      "actual_invoice_count": 0,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": null,
+      "duration_seconds": 0.007,
+      "error": "FileDataError: Failed to open file 'C:\\\\Users\\\\USER\\\\Desktop\\\\Ai Engineer Task\\\\tests\\\\fixtures\\\\invoice_evaluation\\\\failure_corrupt.pdf' as type pdf.",
+      "actual_invoices": [],
+      "invoice_comparisons": [],
+      "actual_validation_errors": []
+    },
+    {
+      "filename": "failure_corrupt.png",
+      "file_format": "png",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "expected_invoice_count": 0,
+      "actual_invoice_count": 0,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": null,
+      "duration_seconds": 0.123,
+      "error": "UnidentifiedImageError: cannot identify image file 'C:\\\\Users\\\\USER\\\\Desktop\\\\Ai Engineer Task\\\\tests\\\\fixtures\\\\invoice_evaluation\\\\failure_corrupt.png'",
+      "actual_invoices": [],
+      "invoice_comparisons": [],
+      "actual_validation_errors": []
+    },
+    {
+      "filename": "failure_corrupt.xlsx",
+      "file_format": "xlsx",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "expected_invoice_count": 0,
+      "actual_invoice_count": 0,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": null,
+      "duration_seconds": 0.001,
+      "error": "ValueError: Excel file format cannot be determined, you must specify an engine manually.",
+      "actual_invoices": [],
+      "invoice_comparisons": [],
+      "actual_validation_errors": []
+    },
+    {
+      "filename": "failure_corrupt.xls",
+      "file_format": "xls",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "expected_invoice_count": 0,
+      "actual_invoice_count": 0,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": null,
+      "duration_seconds": 0.001,
+      "error": "ValueError: Excel file format cannot be determined, you must specify an engine manually.",
+      "actual_invoices": [],
+      "invoice_comparisons": [],
+      "actual_validation_errors": []
+    },
+    {
+      "filename": "failure_corrupt.csv",
+      "file_format": "csv",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "expected_invoice_count": 0,
+      "actual_invoice_count": 0,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": null,
+      "duration_seconds": 0.002,
+      "error": "UnicodeDecodeError: 'utf-8' codec can't decode byte 0xff in position 0: invalid start byte",
+      "actual_invoices": [],
+      "invoice_comparisons": [],
+      "actual_validation_errors": []
+    },
+    {
+      "filename": "failure_empty.csv",
+      "file_format": "csv",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "expected_invoice_count": 0,
+      "actual_invoice_count": 0,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": null,
+      "duration_seconds": 0.001,
+      "error": "EmptyDataError: No columns to parse from file",
+      "actual_invoices": [],
+      "invoice_comparisons": [],
+      "actual_validation_errors": []
+    },
+    {
+      "filename": "failure_unsupported.txt",
+      "file_format": "txt",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "expected_invoice_count": 0,
+      "actual_invoice_count": 0,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": null,
+      "duration_seconds": 0.0,
+      "error": "ValueError: Unsupported file type: .txt",
+      "actual_invoices": [],
+      "invoice_comparisons": [],
+      "actual_validation_errors": []
+    },
+    {
+      "filename": "failure_password_protected.pdf",
+      "file_format": "pdf",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "actual_status": "failed",
+      "expected_invoice_count": 0,
+      "actual_invoice_count": 0,
+      "invoice_count_matches": true,
+      "outcome_matches": true,
+      "source_type": null,
+      "duration_seconds": 0.036,
+      "error": "ValueError: Password-protected PDFs are not supported",
+      "actual_invoices": [],
+      "invoice_comparisons": [],
+      "actual_validation_errors": []
+    }
+  ]
+}

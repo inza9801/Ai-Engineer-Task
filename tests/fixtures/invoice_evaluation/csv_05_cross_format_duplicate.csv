@@ -1,0 +1,2 @@
+invoice_number,invoice_date,supplier_name,customer_name,currency,subtotal,tax,tax_rate,total,line_item_description,quantity,unit_price,line_amount
+DUP-ALPHA-001,2026-02-10,Common Sample Supplier Alpha,Common Sample Customer,USD,120.00,12.00,10%,132.00,Alpha demonstration item,3,40.00,120.00

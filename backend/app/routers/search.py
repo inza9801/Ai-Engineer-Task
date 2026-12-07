@@ -1,12 +1,53 @@
 import re
 
-from fastapi import APIRouter, HTTPException, Query
+from bson import ObjectId
+from bson.errors import InvalidId
+from fastapi import APIRouter, Depends, HTTPException, Query
 
+from app.core.security import require_admin
 from app.core.database import documents, invoices
 from app.services.search_service import SemanticSearchError, semantic_search
 
 
-router = APIRouter(prefix="/api", tags=["search"])
+router = APIRouter(
+    prefix="/api",
+    tags=["search"],
+    dependencies=[Depends(require_admin)],
+)
+
+
+async def add_document_metadata(records: list[dict]) -> list[dict]:
+    document_ids = set()
+    for record in records:
+        try:
+            document_ids.add(ObjectId(str(record["document_id"])))
+        except (KeyError, TypeError, InvalidId):
+            continue
+
+    documents_by_id = {}
+    if document_ids:
+        metadata = await documents.find(
+            {"_id": {"$in": list(document_ids)}},
+            {"filename": 1, "size_bytes": 1, "created_at": 1, "status": 1},
+        ).to_list(length=len(document_ids))
+        documents_by_id = {str(item["_id"]): item for item in metadata}
+
+    results = []
+    for record in records:
+        document_id = str(record.get("document_id", ""))
+        document = documents_by_id.get(document_id, {})
+        filename = document.get("filename") or record.get("source_filename")
+        results.append({
+            **record,
+            "_id": str(record["_id"]),
+            "document_id": document_id,
+            "filename": filename,
+            "source_filename": record.get("source_filename") or filename,
+            "size_bytes": document.get("size_bytes"),
+            "document_created_at": document.get("created_at"),
+            "document_status": document.get("status"),
+        })
+    return results
 
 
 @router.get("/search")
@@ -16,7 +57,7 @@ async def search(q: str = "", invoice_number: str = "", supplier: str = "", cust
     if semantic and q:
         try:
             records = await semantic_search(q, limit)
-            return {"mode": "semantic", "results": records}
+            return {"mode": "semantic", "results": await add_document_metadata(records)}
         except SemanticSearchError as exc:
             raise HTTPException(status_code=503, detail=str(exc)) from exc
 
@@ -50,6 +91,7 @@ async def search(q: str = "", invoice_number: str = "", supplier: str = "", cust
             {"extracted.customer_name": query_pattern},
             {"extracted.currency": query_pattern},
             {"extracted.line_items.description": query_pattern},
+            {"source_filename": query_pattern},
         ]
 
     records = await invoices.find(invoice_query).sort("created_at", -1).limit(limit).to_list(length=limit)
@@ -60,7 +102,4 @@ async def search(q: str = "", invoice_number: str = "", supplier: str = "", cust
             async for item in documents.find({"_id": {"$in": document_ids}, "status": status}, {"_id": 1})
         ]
         records = [record for record in records if record["document_id"] in matching_ids]
-    return {"mode": "keyword", "results": [
-        {**record, "_id": str(record["_id"]), "document_id": str(record["document_id"])}
-        for record in records
-    ]}
+    return {"mode": "keyword", "results": await add_document_metadata(records)}

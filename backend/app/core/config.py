@@ -19,3 +19,13 @@ UPLOAD_DIR = Path(os.getenv("UPLOAD_DIR", "./storage/uploads"))
 if not UPLOAD_DIR.is_absolute():
     UPLOAD_DIR = BASE_DIR / UPLOAD_DIR
 CORS_ORIGINS = [item.strip() for item in os.getenv("CORS_ORIGINS", "").split(",") if item.strip()]
+APP_ENV = os.getenv("APP_ENV", "development").strip().lower()
+ADMIN_USERNAME = os.getenv("ADMIN_USERNAME", "").strip()
+ADMIN_PASSWORD_HASH = os.getenv("ADMIN_PASSWORD_HASH", "").strip()
+AUTH_SECRET_KEY = os.getenv("AUTH_SECRET_KEY", "")
+AUTH_SESSION_SECONDS = int(os.getenv("AUTH_SESSION_SECONDS", "28800"))
+AUTH_COOKIE_SECURE = os.getenv(
+    "AUTH_COOKIE_SECURE",
+    "true" if APP_ENV == "production" else "false",
+).strip().lower() == "true"
+MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(100 * 1024 * 1024)))

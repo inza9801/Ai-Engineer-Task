@@ -49,6 +49,19 @@ def add_comparison_errors(validation: dict, mismatches: list[dict]) -> None:
         validation["requires_manual_review"] = True
 
 
+def duplicate_invoice_error(invoice_number: str, other_filename: str | None) -> dict:
+    other_file = other_filename or "another uploaded document"
+    return {
+        "code": "duplicate_invoice",
+        "field": "invoice_number",
+        "message": (
+            f"Potential duplicate invoice {invoice_number} matches an invoice in "
+            f"{other_file}. Review both records to confirm whether they are separate "
+            "invoices or duplicate uploads."
+        ),
+    }
+
+
 def deduplicate_extracted_invoices(extracted: list[Invoice]) -> list[Invoice]:
     unique = []
     for candidate in extracted:
@@ -120,25 +133,20 @@ async def process_document(document_id: str):
                     continue
                 existing_data = existing.get("extracted", {})
                 mismatches = compare_invoice_fields(extracted_data, existing_data)
+                duplicate = same_invoice_record(extracted_data, existing)
                 comparison_mismatches.extend(mismatches)
                 comparisons.append({
                     "document_id": str(existing["document_id"]),
                     "filename": existing.get("source_filename"),
                     "invoice_id": str(existing["_id"]),
                     "mismatches": mismatches,
+                    "duplicate": duplicate,
                 })
-                duplicate = same_invoice_record(extracted_data, existing)
                 if duplicate:
-                    duplicate_error = {
-                        "code": "duplicate_invoice",
-                        "field": "invoice_number",
-                        "message": (
-                            f"Duplicate invoice detected: {extracted_invoice.invoice_number} "
-                            f"has the same supplier, customer, and total as "
-                            f"{existing.get('source_filename') or 'another uploaded document'}. "
-                            "Confirm whether this is a duplicate upload."
-                        ),
-                    }
+                    duplicate_error = duplicate_invoice_error(
+                        extracted_invoice.invoice_number,
+                        existing.get("source_filename"),
+                    )
                     validation["errors"].append(duplicate_error)
                     validation["requires_manual_review"] = True
                     validation["valid"] = False
@@ -153,7 +161,10 @@ async def process_document(document_id: str):
                     for mismatch in mismatches
                 ])
                 if duplicate:
-                    old_validation["errors"].append(duplicate_error)
+                    old_validation["errors"].append(duplicate_invoice_error(
+                        extracted_invoice.invoice_number,
+                        document.get("filename"),
+                    ))
                     old_validation["requires_manual_review"] = True
                     old_validation["valid"] = False
                 old_comparisons = existing.get("cross_document_comparisons", [])
@@ -192,6 +203,7 @@ async def process_document(document_id: str):
                         }
                         for mismatch in mismatches
                     ],
+                    "duplicate": duplicate,
                 })
                 await invoices.update_one(
                     {"_id": existing["_id"]},

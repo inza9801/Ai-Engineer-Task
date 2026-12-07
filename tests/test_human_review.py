@@ -6,7 +6,7 @@ from decimal import Decimal
 import pandas as pd
 import pytest
 from bson import ObjectId
-from fastapi import HTTPException
+from fastapi import BackgroundTasks, HTTPException
 from PIL import Image
 
 from app.routers import documents as documents_router
@@ -255,8 +255,10 @@ async def test_manual_correction_refreshes_semantic_index(monkeypatch):
             return None
 
     indexed = []
+    enrichment_calls = []
 
     async def fake_enrichment(extracted):
+        enrichment_calls.append(extracted)
         return {
             "supplier_industries": ["technology"],
             "customer_industries": [],
@@ -286,10 +288,98 @@ async def test_manual_correction_refreshes_semantic_index(monkeypatch):
             LineItem(description="Wireless mouse", quantity=1, unit_price=100, amount=100)
         ],
     )
-    result = await validation_router.correct_invoice(str(invoice_id), payload)
+    background_tasks = BackgroundTasks()
+    result = await validation_router.correct_invoice(str(invoice_id), payload, background_tasks)
 
     assert result["review_status"] == "pending_review"
+    assert result["semantic_index_status"] == "pending"
+    assert indexed == []
+    assert enrichment_calls == []
+    assert record["semantic_index_status"] == "pending"
+    await background_tasks()
+    assert enrichment_calls == [payload.model_dump(mode="json")]
     assert indexed[0][0:2] == (str(invoice_id), str(document_id))
     assert indexed[0][2]["line_items"][0]["description"] == "Wireless mouse"
     assert record["search_enrichment"]["product_categories"] == ["computer peripherals"]
+    assert record["semantic_index_status"] == "indexed"
+
+
+@pytest.mark.asyncio
+async def test_manual_semantic_index_failure_is_saved_for_review(monkeypatch):
+    invoice_id = ObjectId()
+    record = {"_id": invoice_id}
+    removed = []
+
+    class FakeInvoices:
+        async def find_one(self, query):
+            return record
+
+        async def update_one(self, query, update):
+            record.update(update["$set"])
+
+    async def fake_enrichment(extracted):
+        return {}
+
+    async def fake_index(*args):
+        raise validation_router.SemanticIndexError("embedding service unavailable")
+
+    async def fake_remove(identifier):
+        removed.append(identifier)
+
+    monkeypatch.setattr(validation_router, "invoices", FakeInvoices())
+    monkeypatch.setattr(validation_router, "generate_search_enrichment", fake_enrichment)
+    monkeypatch.setattr(validation_router, "index_invoice", fake_index)
+    monkeypatch.setattr(validation_router, "remove_invoice_from_index", fake_remove)
+
+    await validation_router.refresh_corrected_invoice_index(
+        str(invoice_id),
+        str(ObjectId()),
+        {"line_items": []},
+        "invoice.pdf",
+    )
+
+    assert record["semantic_index_status"] == "failed"
+    assert "embedding service unavailable" in record["semantic_index_error"]
+    assert removed == [str(invoice_id)]
+
+
+@pytest.mark.asyncio
+async def test_background_index_does_not_restore_invoice_deleted_during_indexing(monkeypatch):
+    invoice_id = ObjectId()
+    record = {"_id": invoice_id}
+    indexed = []
+    removed = []
+
+    class FakeInvoices:
+        async def find_one(self, query):
+            return record if record else None
+
+        async def update_one(self, query, update):
+            if record:
+                record.update(update["$set"])
+
+    async def fake_enrichment(extracted):
+        return {}
+
+    async def fake_index(*args):
+        indexed.append(args[0])
+        record.clear()
+
+    async def fake_remove(identifier):
+        removed.append(identifier)
+
+    monkeypatch.setattr(validation_router, "invoices", FakeInvoices())
+    monkeypatch.setattr(validation_router, "generate_search_enrichment", fake_enrichment)
+    monkeypatch.setattr(validation_router, "index_invoice", fake_index)
+    monkeypatch.setattr(validation_router, "remove_invoice_from_index", fake_remove)
+
+    await validation_router.refresh_corrected_invoice_index(
+        str(invoice_id),
+        str(ObjectId()),
+        {"line_items": []},
+        "invoice.pdf",
+    )
+
+    assert indexed == [str(invoice_id)]
+    assert removed == [str(invoice_id)]
 

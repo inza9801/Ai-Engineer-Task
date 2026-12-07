@@ -269,6 +269,36 @@ async def test_query_concepts_filter_semantic_candidates_to_direct_evidence(monk
     assert "tech company and mouse" in query_prompt
 
 
+def test_semantic_search_does_not_match_product_concepts_to_company_names():
+    record = {
+        "_id": "invoice-paper",
+        "extracted": {
+            "supplier_name": "Technology Office Supply",
+            "customer_name": "Green Valley Farms",
+            "invoice_number": "INV-204",
+            "invoice_date": "2026-04-02",
+            "currency": "USD",
+            "line_items": [{"description": "A4 paper ream"}],
+        },
+        "search_enrichment": {
+            "supplier_industries": [],
+            "customer_industries": [],
+            "product_categories": ["paper products"],
+            "search_terms": ["copy paper"],
+        },
+    }
+
+    for concepts in (
+        {"product_categories": ["technology"]},
+        {"search_terms": ["technology"]},
+    ):
+        normalized = search_service.normalize_query_concepts(
+            concepts,
+            "technology",
+        )
+        assert search_service.filter_relevant_invoices([record], normalized) == []
+
+
 @pytest.mark.asyncio
 async def test_invoice_indexing_and_query_use_persistent_chromadb_collection(tmp_path, monkeypatch):
     collection = chromadb.PersistentClient(

@@ -12,6 +12,35 @@ def money(value: Decimal | None) -> Decimal | None:
     return value.quantize(TWOPLACES)
 
 
+def add_related_review_errors(validation: dict, comparisons: list[dict]) -> None:
+    for comparison in comparisons:
+        for mismatch in comparison["mismatches"]:
+            validation["errors"].append({
+                "code": "cross_document_mismatch",
+                "field": mismatch["field"],
+                "message": (
+                    f"{mismatch['field'].replace('_', ' ').capitalize()} differs across "
+                    f"related documents: {mismatch['current_value'] if mismatch['current_value'] is not None else 'missing'} "
+                    f"vs {mismatch['compared_value'] if mismatch['compared_value'] is not None else 'missing'}. "
+                    "Verify both source documents."
+                ),
+                "expected": mismatch["compared_value"],
+                "actual": mismatch["current_value"],
+            })
+        if comparison.get("duplicate"):
+            validation["errors"].append({
+                "code": "duplicate_invoice",
+                "field": "invoice_number",
+                "message": (
+                    f"Duplicate invoice detected in {comparison.get('filename') or 'a related document'}. "
+                    "Confirm whether this is a duplicate upload."
+                ),
+            })
+    if validation["errors"]:
+        validation["valid"] = False
+        validation["requires_manual_review"] = True
+
+
 def validate_invoice(invoice: Invoice) -> dict:
     errors = []
     missing = []

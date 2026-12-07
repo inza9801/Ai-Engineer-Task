@@ -11,15 +11,23 @@ from typing import Annotated
 import fitz
 import pandas as pd
 from bson import ObjectId
-from fastapi import APIRouter, File, HTTPException, Query, UploadFile
+from fastapi import APIRouter, Depends, File, HTTPException, Query, UploadFile
 from fastapi.responses import FileResponse, HTMLResponse, Response
 from PIL import Image, ImageOps
 
-from app.core.config import UPLOAD_DIR
+from app.core.config import MAX_UPLOAD_BYTES, UPLOAD_DIR
 from app.core.database import documents, invoices, processing_history
+from app.core.security import require_admin
+from app.schemas.invoice import Invoice
+from app.services.search_service import SemanticIndexError, remove_invoice_from_index
+from app.services.validation_service import add_related_review_errors, validate_invoice
 
 
-router = APIRouter(prefix="/api/documents", tags=["documents"])
+router = APIRouter(
+    prefix="/api/documents",
+    tags=["documents"],
+    dependencies=[Depends(require_admin)],
+)
 ALLOWED = {".pdf", ".jpg", ".jpeg", ".png", ".tiff", ".tif", ".xlsx", ".xls", ".csv", ".bmp", ".webp"}
 logger = logging.getLogger(__name__)
 
@@ -140,9 +148,10 @@ def image_preview(filename: str, document_id: str, page_number: int, page_count:
         ".page-button,.download{background:#f4f6fb;border:1px solid #dfe5ef;border-radius:7px;"
         "color:#425575;padding:7px 10px;text-decoration:none}"
         ".disabled{opacity:.45}.counter{color:#73819a;font-size:12px;white-space:nowrap}"
-        "main{display:flex;justify-content:center;padding:20px}"
-        "img{background:#fff;box-shadow:0 6px 24px #17233b20;height:auto;max-height:calc(100vh - 110px);"
-        "max-width:100%;object-fit:contain}"
+        "main{align-items:center;box-sizing:border-box;display:flex;height:calc(100vh - 52px);"
+        "justify-content:center;overflow:auto;padding:12px}"
+        "img{background:#fff;box-shadow:0 6px 24px #17233b20;height:100%;max-height:100%;"
+        "max-width:100%;object-fit:contain;width:100%}"
         "@media(max-width:480px){.toolbar{align-items:flex-start;flex-direction:column}.actions{width:100%;"
         "justify-content:space-between}main{padding:10px}}"
         "</style></head><body>"
@@ -191,21 +200,30 @@ async def upload(files: list[UploadFile] = File(...)):
         path = UPLOAD_DIR / stored_name
         hasher = hashlib.sha256()
         size_bytes = 0
+        too_large = False
         with path.open("wb") as stored_file:
             while content := await file.read(1024 * 1024):
+                if size_bytes + len(content) > MAX_UPLOAD_BYTES:
+                    too_large = True
+                    break
                 stored_file.write(content)
                 hasher.update(content)
                 size_bytes += len(content)
+        if too_large:
+            path.unlink(missing_ok=True)
+            limit = (
+                f"{MAX_UPLOAD_BYTES / (1024 * 1024):g} MiB"
+                if MAX_UPLOAD_BYTES >= 1024 * 1024
+                else f"{MAX_UPLOAD_BYTES} bytes"
+            )
+            raise HTTPException(
+                413,
+                f"{filename} exceeds the {limit} upload limit.",
+            )
         if not size_bytes and failure is None:
             failure = "Uploaded file is empty"
 
         digest = hasher.hexdigest()
-        existing = await documents.find_one({"sha256": digest})
-        if existing:
-            path.unlink()
-            uploaded.append({"id": str(existing["_id"]), "filename": filename, "duplicate_file": True})
-            continue
-
         now = datetime.now(timezone.utc)
         document = {
             "filename": filename,
@@ -234,7 +252,6 @@ async def upload(files: list[UploadFile] = File(...)):
         uploaded.append({
             "id": document_id,
             "filename": filename,
-            "duplicate_file": False,
             "status": document["status"],
             "failure": failure,
         })
@@ -243,7 +260,7 @@ async def upload(files: list[UploadFile] = File(...)):
 
 @router.get("/")
 async def list_documents(status: str | None = None, limit: int = 100):
-    query = {}
+    query = {"hidden_from_workspace": {"$ne": True}}
     if status:
         query["status"] = status
     cursor = documents.find(query).sort("created_at", -1).limit(min(limit, 500))
@@ -380,5 +397,104 @@ async def reprocess(document_id: str):
         "status": "queued",
         "validation_status": "pending_review",
         "failure": None,
+        "hidden_from_workspace": False,
     }})
     return {"id": document_id, "status": "queued"}
+
+
+@router.delete("/{document_id}")
+async def delete_document(document_id: str):
+    try:
+        oid = ObjectId(document_id)
+    except Exception:
+        raise HTTPException(404, "Document not found")
+    document = await documents.find_one({"_id": oid})
+    if not document:
+        raise HTTPException(404, "Document not found")
+    if document.get("status") == "processing":
+        raise HTTPException(409, "Wait for processing to finish before deleting this document.")
+
+    storage_path = Path(document.get("storage_path", "")).resolve()
+    if not storage_path.is_relative_to(UPLOAD_DIR.resolve()):
+        raise HTTPException(500, "Stored document path is outside the upload directory.")
+
+    if document.get("status") != "deleting":
+        result = await documents.update_one(
+            {"_id": oid, "status": {"$ne": "processing"}},
+            {"$set": {"status": "deleting", "updated_at": datetime.now(timezone.utc)}},
+        )
+        if result.modified_count == 0:
+            current = await documents.find_one({"_id": oid})
+            if not current or current.get("status") != "deleting":
+                raise HTTPException(409, "The document started processing. Try deleting it again later.")
+
+    target_invoices = await invoices.find({"document_id": oid}).to_list(length=None)
+    target_invoice_ids = [str(record["_id"]) for record in target_invoices]
+    changed_document_ids = set()
+    if target_invoice_ids:
+        related_cursor = invoices.find({
+            "cross_document_comparisons.invoice_id": {"$in": target_invoice_ids},
+        })
+        async for related in related_cursor:
+            comparisons = [
+                comparison
+                for comparison in related.get("cross_document_comparisons", [])
+                if comparison.get("invoice_id") not in target_invoice_ids
+            ]
+            validation = validate_invoice(Invoice.model_validate(related["extracted"]))
+            add_related_review_errors(validation, comparisons)
+            if validation["requires_manual_review"]:
+                review_status = "requires_review"
+            elif related.get("review_status") == "approved":
+                review_status = "approved"
+            else:
+                review_status = "pending_review"
+            await invoices.update_one(
+                {"_id": related["_id"]},
+                {"$set": {
+                    "cross_document_comparisons": comparisons,
+                    "validation": validation,
+                    "review_status": review_status,
+                }},
+            )
+            changed_document_ids.add(related["document_id"])
+
+    for invoice_id in target_invoice_ids:
+        try:
+            await remove_invoice_from_index(invoice_id)
+        except SemanticIndexError as exc:
+            raise HTTPException(503, str(exc)) from exc
+
+    await invoices.delete_many({"document_id": oid})
+    await processing_history.delete_many({"document_id": oid})
+    if storage_path.is_file():
+        try:
+            storage_path.unlink()
+        except OSError as exc:
+            logger.exception("Could not remove uploaded file for document %s", document_id)
+            raise HTTPException(500, "Could not remove the original file. Retry deletion.") from exc
+
+    await documents.delete_one({"_id": oid})
+
+    for changed_document_id in changed_document_ids:
+        related_records = await invoices.find(
+            {"document_id": changed_document_id}
+        ).to_list(length=None)
+        if any(
+            record.get("validation", {}).get("requires_manual_review")
+            for record in related_records
+        ):
+            status = "requires_review"
+        elif related_records and all(
+            record.get("review_status") == "approved"
+            for record in related_records
+        ):
+            status = "approved"
+        else:
+            status = "pending_review"
+        await documents.update_one(
+            {"_id": changed_document_id},
+            {"$set": {"validation_status": status}},
+        )
+
+    return {"id": document_id, "deleted": True}

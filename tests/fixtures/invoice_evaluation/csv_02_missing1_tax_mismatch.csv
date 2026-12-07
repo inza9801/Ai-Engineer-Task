@@ -1,0 +1,2 @@
+invoice_number,invoice_date,supplier_name,customer_name,currency,subtotal,tax,tax_rate,total,line_item_description,quantity,unit_price,line_amount
+EVAL-CSV-02_MISSING1_TAX_MISMATCH,2026-02-10,Northwind Sample Supplies,,USD,100.00,20.00,10%,120.00,Demo Widget,2,50.00,100.00

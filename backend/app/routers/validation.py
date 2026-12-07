@@ -1,54 +1,31 @@
 import logging
 
 from bson import ObjectId
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException
 
 from app.core.database import documents, invoices
+from app.core.security import require_admin
 from app.schemas.invoice import Invoice
 from app.services.invoice_matching import (
     compare_invoice_fields,
     same_invoice_record,
 )
-from app.services.validation_service import validate_invoice
+from app.services.validation_service import add_related_review_errors, validate_invoice
 from app.services.search_service import (
     SemanticIndexError,
     generate_search_enrichment,
     index_invoice,
+    normalize_search_enrichment,
     remove_invoice_from_index,
 )
 
 
-router = APIRouter(prefix="/api/invoices", tags=["invoices"])
+router = APIRouter(
+    prefix="/api/invoices",
+    tags=["invoices"],
+    dependencies=[Depends(require_admin)],
+)
 logger = logging.getLogger(__name__)
-
-
-def add_related_review_errors(validation: dict, comparisons: list[dict]) -> None:
-    for comparison in comparisons:
-        for mismatch in comparison["mismatches"]:
-            validation["errors"].append({
-                "code": "cross_document_mismatch",
-                "field": mismatch["field"],
-                "message": (
-                    f"{mismatch['field'].replace('_', ' ').capitalize()} differs across "
-                    f"related documents: {mismatch['current_value'] if mismatch['current_value'] is not None else 'missing'} "
-                    f"vs {mismatch['compared_value'] if mismatch['compared_value'] is not None else 'missing'}. "
-                    "Verify both source documents."
-                ),
-                "expected": mismatch["compared_value"],
-                "actual": mismatch["current_value"],
-            })
-        if comparison.get("duplicate"):
-            validation["errors"].append({
-                "code": "duplicate_invoice",
-                "field": "invoice_number",
-                "message": (
-                    f"Duplicate invoice detected in {comparison.get('filename') or 'a related document'}. "
-                    "Confirm whether this is a duplicate upload."
-                ),
-            })
-    if validation["errors"]:
-        validation["valid"] = False
-        validation["requires_manual_review"] = True
 
 
 async def refresh_document_review_status(document_id: ObjectId) -> str:
@@ -61,6 +38,63 @@ async def refresh_document_review_status(document_id: ObjectId) -> str:
         status = "pending_review"
     await documents.update_one({"_id": document_id}, {"$set": {"validation_status": status}})
     return status
+
+
+async def refresh_corrected_invoice_index(
+    invoice_id: str,
+    document_id: str,
+    extracted: dict,
+    source_filename: str | None,
+) -> None:
+    invoice_object_id = ObjectId(invoice_id)
+    if not await invoices.find_one({"_id": invoice_object_id}):
+        return
+    search_enrichment = await generate_search_enrichment(extracted)
+    await invoices.update_one(
+        {"_id": invoice_object_id},
+        {"$set": {"search_enrichment": search_enrichment}},
+    )
+    if not await invoices.find_one({"_id": invoice_object_id}):
+        return
+    try:
+        await index_invoice(
+            invoice_id,
+            document_id,
+            extracted,
+            source_filename,
+            search_enrichment,
+        )
+    except SemanticIndexError as exc:
+        logger.warning("Semantic index update failed for corrected invoice %s: %s", invoice_id, exc)
+        error = str(exc)
+        try:
+            await remove_invoice_from_index(invoice_id)
+        except SemanticIndexError as cleanup_error:
+            logger.exception("Could not remove stale semantic data for invoice %s", invoice_id)
+            error = f"{error}; stale index cleanup failed: {cleanup_error}"
+        await invoices.update_one(
+            {"_id": invoice_object_id},
+            {"$set": {
+                "semantic_index_status": "failed",
+                "semantic_index_error": error,
+            }},
+        )
+        return
+
+    if not await invoices.find_one({"_id": invoice_object_id}):
+        try:
+            await remove_invoice_from_index(invoice_id)
+        except SemanticIndexError:
+            logger.exception("Could not remove semantic data for deleted invoice %s", invoice_id)
+        return
+
+    await invoices.update_one(
+        {"_id": invoice_object_id},
+        {"$set": {
+            "semantic_index_status": "indexed",
+            "semantic_index_error": None,
+        }},
+    )
 
 
 @router.get("/{invoice_id}")
@@ -78,7 +112,7 @@ async def get_invoice(invoice_id: str):
 
 
 @router.put("/{invoice_id}")
-async def correct_invoice(invoice_id: str, payload: Invoice):
+async def correct_invoice(invoice_id: str, payload: Invoice, background_tasks: BackgroundTasks):
     try:
         oid = ObjectId(invoice_id)
     except Exception:
@@ -89,7 +123,11 @@ async def correct_invoice(invoice_id: str, payload: Invoice):
 
     extracted = payload.model_dump(mode="json")
     validation = validate_invoice(payload)
-    search_enrichment = await generate_search_enrichment(extracted)
+    search_enrichment = normalize_search_enrichment(
+        {},
+        extracted.get("line_items") or [],
+        (extracted.get("supplier_name") or "", extracted.get("customer_name") or ""),
+    )
     comparisons = []
     related_records = []
     for comparison in record.get("cross_document_comparisons", []):
@@ -117,6 +155,8 @@ async def correct_invoice(invoice_id: str, payload: Invoice):
         "cross_document_comparisons": comparisons,
         "manually_corrected": True,
         "search_enrichment": search_enrichment,
+        "semantic_index_status": "pending",
+        "semantic_index_error": None,
     }})
 
     for related, mismatches, duplicate in related_records:
@@ -151,22 +191,13 @@ async def correct_invoice(invoice_id: str, payload: Invoice):
         }})
         await refresh_document_review_status(related["document_id"])
 
-    search_index_warning = None
-    try:
-        await index_invoice(
-            str(oid),
-            str(record["document_id"]),
-            extracted,
-            record.get("source_filename"),
-            search_enrichment,
-        )
-    except SemanticIndexError as exc:
-        logger.warning("Semantic index update failed for corrected invoice %s: %s", oid, exc)
-        try:
-            await remove_invoice_from_index(str(oid))
-        except SemanticIndexError:
-            logger.exception("Could not remove stale semantic data for invoice %s", oid)
-        search_index_warning = str(exc)
+    background_tasks.add_task(
+        refresh_corrected_invoice_index,
+        str(oid),
+        str(record["document_id"]),
+        extracted,
+        record.get("source_filename"),
+    )
 
     document_validation_status = await refresh_document_review_status(record["document_id"])
     return {
@@ -175,7 +206,7 @@ async def correct_invoice(invoice_id: str, payload: Invoice):
         "validation": validation,
         "review_status": review_status,
         "document_validation_status": document_validation_status,
-        "semantic_index_warning": search_index_warning,
+        "semantic_index_status": "pending",
     }
 
 
@@ -196,5 +227,89 @@ async def approve_invoice(invoice_id: str):
     return {
         "id": invoice_id,
         "review_status": "approved",
+        "document_validation_status": document_validation_status,
+    }
+
+
+@router.delete("/{invoice_id}")
+async def delete_invoice(invoice_id: str):
+    try:
+        oid = ObjectId(invoice_id)
+    except Exception:
+        raise HTTPException(404, "Invoice not found")
+    record = await invoices.find_one({"_id": oid})
+    if not record:
+        raise HTTPException(404, "Invoice not found")
+
+    document = await documents.find_one({"_id": record["document_id"]})
+    if not document:
+        raise HTTPException(404, "Source document not found")
+    if document.get("status") == "processing":
+        raise HTTPException(409, "Wait for document processing to finish before deleting this invoice.")
+
+    try:
+        await remove_invoice_from_index(str(oid))
+    except SemanticIndexError as exc:
+        raise HTTPException(503, str(exc)) from exc
+
+    related_records = await invoices.find({
+        "cross_document_comparisons.invoice_id": str(oid),
+    }).to_list(length=None)
+    changed_document_ids = set()
+    for related in related_records:
+        if related["_id"] == oid:
+            continue
+        comparisons = [
+            item
+            for item in related.get("cross_document_comparisons", [])
+            if item.get("invoice_id") != str(oid)
+        ]
+        validation = validate_invoice(Invoice.model_validate(related["extracted"]))
+        add_related_review_errors(validation, comparisons)
+        review_status = (
+            "requires_review"
+            if validation["requires_manual_review"]
+            else "approved"
+            if related.get("review_status") == "approved"
+            else "pending_review"
+        )
+        await invoices.update_one(
+            {"_id": related["_id"]},
+            {"$set": {
+                "cross_document_comparisons": comparisons,
+                "validation": validation,
+                "review_status": review_status,
+            }},
+        )
+        changed_document_ids.add(related["document_id"])
+
+    result = await invoices.delete_one({"_id": oid})
+    if result.deleted_count == 0:
+        raise HTTPException(404, "Invoice not found")
+
+    await documents.update_one(
+        {"_id": record["document_id"]},
+        {"$pull": {"invoice_ids": oid}},
+    )
+    remaining_invoices = await invoices.find(
+        {"document_id": record["document_id"]}
+    ).to_list(length=1)
+    document_empty = not remaining_invoices
+    if document_empty:
+        await documents.update_one(
+            {"_id": record["document_id"]},
+            {"$set": {"hidden_from_workspace": True}},
+        )
+    document_validation_status = await refresh_document_review_status(record["document_id"])
+    changed_document_ids.add(record["document_id"])
+    for changed_document_id in changed_document_ids:
+        if changed_document_id != record["document_id"]:
+            await refresh_document_review_status(changed_document_id)
+
+    return {
+        "id": invoice_id,
+        "deleted": True,
+        "document_id": str(record["document_id"]),
+        "document_empty": document_empty,
         "document_validation_status": document_validation_status,
     }

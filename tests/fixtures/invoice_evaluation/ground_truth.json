@@ -1,0 +1,2512 @@
+{
+  "dataset_id": "docunexus-invoice-evaluation-v1",
+  "synthetic_data": true,
+  "physical_document_count": 49,
+  "successful_document_count": 41,
+  "failure_document_count": 8,
+  "expected_invoice_count": 53,
+  "successful_format_counts": {
+    "pdf": 9,
+    "jpg": 5,
+    "png": 5,
+    "tiff": 5,
+    "xlsx": 7,
+    "xls": 5,
+    "csv": 5
+  },
+  "duplicate_groups": {
+    "duplicate-alpha": [
+      {
+        "filename": "pdf_05_cross_format_duplicate.pdf",
+        "unit": "page 1",
+        "file_format": "pdf",
+        "invoice_number": "DUP-ALPHA-001"
+      },
+      {
+        "filename": "jpg_05_cross_format_duplicate.jpg",
+        "unit": "image",
+        "file_format": "jpg",
+        "invoice_number": "DUP-ALPHA-001"
+      },
+      {
+        "filename": "xlsx_05_cross_format_duplicate.xlsx",
+        "unit": "sheet Invoice",
+        "file_format": "xlsx",
+        "invoice_number": "DUP-ALPHA-001"
+      },
+      {
+        "filename": "csv_05_cross_format_duplicate.csv",
+        "unit": "CSV document",
+        "file_format": "csv",
+        "invoice_number": "DUP-ALPHA-001"
+      },
+      {
+        "filename": "digital_multipage_pdf_02.pdf",
+        "unit": "page 2",
+        "file_format": "pdf",
+        "invoice_number": "DUP-ALPHA-001"
+      },
+      {
+        "filename": "multipage_excel_02.xlsx",
+        "unit": "sheet Invoice 2",
+        "file_format": "xlsx",
+        "invoice_number": "DUP-ALPHA-001"
+      }
+    ],
+    "duplicate-beta": [
+      {
+        "filename": "png_05_cross_format_duplicate.png",
+        "unit": "image",
+        "file_format": "png",
+        "invoice_number": "DUP-BETA-001"
+      },
+      {
+        "filename": "tiff_05_cross_format_duplicate.tiff",
+        "unit": "image",
+        "file_format": "tiff",
+        "invoice_number": "DUP-BETA-001"
+      },
+      {
+        "filename": "xls_05_cross_format_duplicate.xls",
+        "unit": "sheet Invoice",
+        "file_format": "xls",
+        "invoice_number": "DUP-BETA-001"
+      },
+      {
+        "filename": "scanned_multipage_pdf_02.pdf",
+        "unit": "page 2",
+        "file_format": "pdf",
+        "invoice_number": "DUP-BETA-001"
+      }
+    ]
+  },
+  "documents": [
+    {
+      "filename": "pdf_01_complete.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-01_COMPLETE",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "page 1"
+        }
+      ]
+    },
+    {
+      "filename": "pdf_02_missing1_tax_mismatch.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-02_MISSING1_TAX_MISMATCH",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 1"
+        }
+      ]
+    },
+    {
+      "filename": "pdf_03_missing2_line_mismatch.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-03_MISSING2_LINE_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 1"
+        }
+      ]
+    },
+    {
+      "filename": "pdf_04_missing3_total_mismatch.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-04_MISSING3_TOTAL_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 1"
+        }
+      ]
+    },
+    {
+      "filename": "pdf_05_cross_format_duplicate.pdf",
+      "file_format": "pdf",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-ALPHA-001",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Common Sample Supplier Alpha",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "120.00",
+            "tax": "12.00",
+            "tax_rate": "0.10",
+            "total": "132.00",
+            "line_items": [
+              {
+                "description": "Alpha demonstration item",
+                "quantity": "3",
+                "unit_price": "40.00",
+                "amount": "120.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-alpha",
+          "unit": "page 1"
+        }
+      ]
+    },
+    {
+      "filename": "jpg_01_complete.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-JPG-01_COMPLETE",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "image",
+          "image_quality": "mild_blur"
+        }
+      ]
+    },
+    {
+      "filename": "jpg_02_missing1_tax_mismatch.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-JPG-02_MISSING1_TAX_MISMATCH",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "jpg_03_missing2_line_mismatch.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-JPG-03_MISSING2_LINE_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "jpg_04_missing3_total_mismatch.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-JPG-04_MISSING3_TOTAL_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "jpg_05_cross_format_duplicate.jpg",
+      "file_format": "jpg",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-ALPHA-001",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Common Sample Supplier Alpha",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "120.00",
+            "tax": "12.00",
+            "tax_rate": "0.10",
+            "total": "132.00",
+            "line_items": [
+              {
+                "description": "Alpha demonstration item",
+                "quantity": "3",
+                "unit_price": "40.00",
+                "amount": "120.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-alpha",
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "png_01_complete.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PNG-01_COMPLETE",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "image",
+          "image_quality": "mild_blur"
+        }
+      ]
+    },
+    {
+      "filename": "png_02_missing1_tax_mismatch.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PNG-02_MISSING1_TAX_MISMATCH",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "png_03_missing2_line_mismatch.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PNG-03_MISSING2_LINE_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "png_04_missing3_total_mismatch.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PNG-04_MISSING3_TOTAL_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "png_05_cross_format_duplicate.png",
+      "file_format": "png",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-BETA-001",
+            "invoice_date": "2026-02-11",
+            "supplier_name": "Common Sample Supplier Beta",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "250.00",
+            "tax": "25.00",
+            "tax_rate": "0.10",
+            "total": "275.00",
+            "line_items": [
+              {
+                "description": "Beta demonstration item",
+                "quantity": "5",
+                "unit_price": "50.00",
+                "amount": "250.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-beta",
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "tiff_01_complete.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-TIFF-01_COMPLETE",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "image",
+          "image_quality": "mild_blur"
+        }
+      ]
+    },
+    {
+      "filename": "tiff_02_missing1_tax_mismatch.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-TIFF-02_MISSING1_TAX_MISMATCH",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "tiff_03_missing2_line_mismatch.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-TIFF-03_MISSING2_LINE_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "tiff_04_missing3_total_mismatch.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-TIFF-04_MISSING3_TOTAL_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "tiff_05_cross_format_duplicate.tiff",
+      "file_format": "tiff",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-BETA-001",
+            "invoice_date": "2026-02-11",
+            "supplier_name": "Common Sample Supplier Beta",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "250.00",
+            "tax": "25.00",
+            "tax_rate": "0.10",
+            "total": "275.00",
+            "line_items": [
+              {
+                "description": "Beta demonstration item",
+                "quantity": "5",
+                "unit_price": "50.00",
+                "amount": "250.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-beta",
+          "unit": "image"
+        }
+      ]
+    },
+    {
+      "filename": "xlsx_01_complete.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-01_COMPLETE",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xlsx_02_missing1_tax_mismatch.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-02_MISSING1_TAX_MISMATCH",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xlsx_03_missing2_line_mismatch.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-03_MISSING2_LINE_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xlsx_04_missing3_total_mismatch.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-04_MISSING3_TOTAL_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xlsx_05_cross_format_duplicate.xlsx",
+      "file_format": "xlsx",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-ALPHA-001",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Common Sample Supplier Alpha",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "120.00",
+            "tax": "12.00",
+            "tax_rate": "0.10",
+            "total": "132.00",
+            "line_items": [
+              {
+                "description": "Alpha demonstration item",
+                "quantity": "3",
+                "unit_price": "40.00",
+                "amount": "120.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-alpha",
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xls_01_complete.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLS-01_COMPLETE",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xls_02_missing1_tax_mismatch.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLS-02_MISSING1_TAX_MISMATCH",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xls_03_missing2_line_mismatch.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLS-03_MISSING2_LINE_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xls_04_missing3_total_mismatch.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLS-04_MISSING3_TOTAL_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "xls_05_cross_format_duplicate.xls",
+      "file_format": "xls",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-BETA-001",
+            "invoice_date": "2026-02-11",
+            "supplier_name": "Common Sample Supplier Beta",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "250.00",
+            "tax": "25.00",
+            "tax_rate": "0.10",
+            "total": "275.00",
+            "line_items": [
+              {
+                "description": "Beta demonstration item",
+                "quantity": "5",
+                "unit_price": "50.00",
+                "amount": "250.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-beta",
+          "unit": "sheet Invoice"
+        }
+      ]
+    },
+    {
+      "filename": "csv_01_complete.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-CSV-01_COMPLETE",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "CSV document"
+        }
+      ]
+    },
+    {
+      "filename": "csv_02_missing1_tax_mismatch.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-CSV-02_MISSING1_TAX_MISMATCH",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "CSV document"
+        }
+      ]
+    },
+    {
+      "filename": "csv_03_missing2_line_mismatch.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-CSV-03_MISSING2_LINE_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "CSV document"
+        }
+      ]
+    },
+    {
+      "filename": "csv_04_missing3_total_mismatch.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-CSV-04_MISSING3_TOTAL_MISMATCH",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "CSV document"
+        }
+      ]
+    },
+    {
+      "filename": "csv_05_cross_format_duplicate.csv",
+      "file_format": "csv",
+      "kind": "single",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-ALPHA-001",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Common Sample Supplier Alpha",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "120.00",
+            "tax": "12.00",
+            "tax_rate": "0.10",
+            "total": "132.00",
+            "line_items": [
+              {
+                "description": "Alpha demonstration item",
+                "quantity": "3",
+                "unit_price": "40.00",
+                "amount": "120.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-alpha",
+          "unit": "CSV document"
+        }
+      ]
+    },
+    {
+      "filename": "digital_multipage_pdf_01.pdf",
+      "file_format": "pdf",
+      "kind": "digital_multipage_pdf",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-MULTI-1-1",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 1"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-MULTI-1-2",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 2"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-MULTI-1-3",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 3"
+        }
+      ]
+    },
+    {
+      "filename": "digital_multipage_pdf_02.pdf",
+      "file_format": "pdf",
+      "kind": "digital_multipage_pdf",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-MULTI-2-1",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "page 1"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-ALPHA-001",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Common Sample Supplier Alpha",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "120.00",
+            "tax": "12.00",
+            "tax_rate": "0.10",
+            "total": "132.00",
+            "line_items": [
+              {
+                "description": "Alpha demonstration item",
+                "quantity": "3",
+                "unit_price": "40.00",
+                "amount": "120.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-alpha",
+          "unit": "page 2"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-PDF-MULTI-2-3",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "page 3"
+        }
+      ]
+    },
+    {
+      "filename": "scanned_multipage_pdf_01.pdf",
+      "file_format": "pdf",
+      "kind": "scanned_multipage_pdf",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-SCAN-MULTI-1-1",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 1",
+          "image_quality": "clear_scan"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-SCAN-MULTI-1-2",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 2",
+          "image_quality": "mild_blur"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-SCAN-MULTI-1-3",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "page 3",
+          "image_quality": "clear_scan"
+        }
+      ]
+    },
+    {
+      "filename": "scanned_multipage_pdf_02.pdf",
+      "file_format": "pdf",
+      "kind": "scanned_multipage_pdf",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-SCAN-MULTI-2-1",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "page 1",
+          "image_quality": "clear_scan"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-BETA-001",
+            "invoice_date": "2026-02-11",
+            "supplier_name": "Common Sample Supplier Beta",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "250.00",
+            "tax": "25.00",
+            "tax_rate": "0.10",
+            "total": "275.00",
+            "line_items": [
+              {
+                "description": "Beta demonstration item",
+                "quantity": "5",
+                "unit_price": "50.00",
+                "amount": "250.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-beta",
+          "unit": "page 2",
+          "image_quality": "mild_blur"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-SCAN-MULTI-2-3",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "page 3",
+          "image_quality": "clear_scan"
+        }
+      ]
+    },
+    {
+      "filename": "multipage_excel_01.xlsx",
+      "file_format": "xlsx",
+      "kind": "multi_sheet_workbook",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-MULTI-1-1",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "20.00",
+            "tax_rate": "0.10",
+            "total": "120.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "tax_rate_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "tax_rate_mismatch",
+              "field": "tax_rate"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice 1"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-MULTI-1-2",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": "USD",
+            "subtotal": "90.00",
+            "tax": "9.00",
+            "tax_rate": "0.10",
+            "total": "99.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "90.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "line_amount_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "line_amount_mismatch",
+              "field": "line_items[1].amount"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice 2"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-MULTI-1-3",
+            "invoice_date": null,
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": null,
+            "currency": null,
+            "subtotal": "110.00",
+            "tax": "11.00",
+            "tax_rate": "0.10",
+            "total": "130.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [
+            "customer_name",
+            "invoice_date",
+            "currency"
+          ],
+          "anomaly_labels": [
+            "missing_values",
+            "subtotal_mismatch",
+            "total_mismatch"
+          ],
+          "expected_validation_errors": [
+            {
+              "code": "missing_field",
+              "field": "customer_name"
+            },
+            {
+              "code": "missing_field",
+              "field": "invoice_date"
+            },
+            {
+              "code": "missing_field",
+              "field": "currency"
+            },
+            {
+              "code": "subtotal_mismatch",
+              "field": "subtotal"
+            },
+            {
+              "code": "total_mismatch",
+              "field": "total"
+            }
+          ],
+          "duplicate_group": null,
+          "unit": "sheet Invoice 3"
+        }
+      ]
+    },
+    {
+      "filename": "multipage_excel_02.xlsx",
+      "file_format": "xlsx",
+      "kind": "multi_sheet_workbook",
+      "expected_status": "completed",
+      "invoices": [
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-MULTI-2-1",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "sheet Invoice 1"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "DUP-ALPHA-001",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Common Sample Supplier Alpha",
+            "customer_name": "Common Sample Customer",
+            "currency": "USD",
+            "subtotal": "120.00",
+            "tax": "12.00",
+            "tax_rate": "0.10",
+            "total": "132.00",
+            "line_items": [
+              {
+                "description": "Alpha demonstration item",
+                "quantity": "3",
+                "unit_price": "40.00",
+                "amount": "120.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [
+            "cross_file_duplicate"
+          ],
+          "expected_validation_errors": [],
+          "duplicate_group": "duplicate-alpha",
+          "unit": "sheet Invoice 2"
+        },
+        {
+          "expected_extraction": {
+            "invoice_number": "EVAL-XLSX-MULTI-2-3",
+            "invoice_date": "2026-02-10",
+            "supplier_name": "Northwind Sample Supplies",
+            "customer_name": "Fabrikam Demo Buyer",
+            "currency": "USD",
+            "subtotal": "100.00",
+            "tax": "10.00",
+            "tax_rate": "0.10",
+            "total": "110.00",
+            "line_items": [
+              {
+                "description": "Demo Widget",
+                "quantity": "2",
+                "unit_price": "50.00",
+                "amount": "100.00"
+              }
+            ]
+          },
+          "missing_fields": [],
+          "anomaly_labels": [],
+          "expected_validation_errors": [],
+          "duplicate_group": null,
+          "unit": "sheet Invoice 3"
+        }
+      ]
+    },
+    {
+      "filename": "failure_corrupt.pdf",
+      "file_format": "pdf",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "failure_stage": "worker",
+      "expected_failure_message_contains": "PDF",
+      "invoices": []
+    },
+    {
+      "filename": "failure_corrupt.png",
+      "file_format": "png",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "failure_stage": "worker",
+      "expected_failure_message_contains": "image",
+      "invoices": []
+    },
+    {
+      "filename": "failure_corrupt.xlsx",
+      "file_format": "xlsx",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "failure_stage": "worker",
+      "expected_failure_message_contains": "workbook",
+      "invoices": []
+    },
+    {
+      "filename": "failure_corrupt.xls",
+      "file_format": "xls",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "failure_stage": "worker",
+      "expected_failure_message_contains": "workbook",
+      "invoices": []
+    },
+    {
+      "filename": "failure_corrupt.csv",
+      "file_format": "csv",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "failure_stage": "worker",
+      "expected_failure_message_contains": "decode",
+      "invoices": []
+    },
+    {
+      "filename": "failure_empty.csv",
+      "file_format": "csv",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "failure_stage": "upload",
+      "expected_failure_message_contains": "empty",
+      "invoices": []
+    },
+    {
+      "filename": "failure_unsupported.txt",
+      "file_format": "txt",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "failure_stage": "upload",
+      "expected_failure_message_contains": "Unsupported file type",
+      "invoices": []
+    },
+    {
+      "filename": "failure_password_protected.pdf",
+      "file_format": "pdf",
+      "kind": "failure_scenario",
+      "expected_status": "failed",
+      "failure_stage": "worker",
+      "expected_failure_message_contains": "Password-protected",
+      "invoices": []
+    }
+  ]
+}

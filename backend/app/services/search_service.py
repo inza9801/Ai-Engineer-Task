@@ -536,16 +536,10 @@ def filter_relevant_invoices(
                 if term
             ),
         ]
-        all_values = [
+        invoice_values = [
             extracted.get("invoice_number"),
             extracted.get("invoice_date"),
-            extracted.get("supplier_name"),
-            extracted.get("customer_name"),
             extracted.get("currency"),
-            *line_product_values,
-            *enrichment["supplier_industries"],
-            *enrichment["customer_industries"],
-            *enrichment["product_categories"],
         ]
         matches = (
             _contains_term(term, enrichment["supplier_industries"])
@@ -584,19 +578,14 @@ def filter_relevant_invoices(
             relevant.append(record)
             continue
         if any(
-            _contains_term(term, all_values)
-            for term in (*concepts["invoice_terms"], *concepts["search_terms"])
+            _contains_term(term, invoice_values)
+            for term in concepts["invoice_terms"]
         ):
             relevant.append(record)
             continue
         if any(
-            _contains_term(term, all_values)
-            for terms in (
-                concepts["supplier_industries"],
-                concepts["customer_industries"],
-                concepts["product_categories"],
-            )
-            for term in terms
+            _contains_term(term, line_product_values)
+            for term in concepts["search_terms"]
         ):
             relevant.append(record)
     return relevant

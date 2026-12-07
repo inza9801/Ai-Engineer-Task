@@ -1,0 +1,2 @@
+invoice_number,invoice_date,supplier_name,customer_name,currency,subtotal,tax,tax_rate,total,line_item_description,quantity,unit_price,line_amount
+EVAL-CSV-01_COMPLETE,2026-02-10,Northwind Sample Supplies,Fabrikam Demo Buyer,USD,100.00,10.00,10%,110.00,Demo Widget,2,50.00,100.00

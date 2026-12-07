@@ -6,7 +6,7 @@ import fitz
 import numpy as np
 import pandas as pd
 import pytest
-from fastapi import UploadFile
+from fastapi import HTTPException, UploadFile
 from PIL import Image, ImageDraw
 from bson import ObjectId
 
@@ -170,16 +170,42 @@ async def test_batch_upload_records_bad_files_and_still_queues_valid_files(tmp_p
         UploadFile(filename="unsupported.txt", file=BytesIO(b"data")),
         UploadFile(filename="empty.csv", file=BytesIO(b"")),
         UploadFile(filename="valid.pdf", file=BytesIO(b"placeholder")),
+        UploadFile(filename="same-content.pdf", file=BytesIO(b"placeholder")),
     ]
 
     response = await documents_router.upload(files)
 
-    assert [item["status"] for item in documents.items] == ["failed", "failed", "queued"]
+    assert [item["status"] for item in documents.items] == [
+        "failed", "failed", "queued", "queued"
+    ]
     assert [item["event"] for item in history.items] == ["processing_failed", "processing_failed"]
     assert documents.items[-1]["size_bytes"] == len(b"placeholder")
-    stored_path = tmp_path / Path(documents.items[-1]["storage_path"]).name
-    assert stored_path.read_bytes() == b"placeholder"
-    assert response["accepted"] == 3
+    stored_paths = [
+        tmp_path / Path(item["storage_path"]).name
+        for item in documents.items[-2:]
+    ]
+    assert stored_paths[0] != stored_paths[1]
+    assert [path.read_bytes() for path in stored_paths] == [b"placeholder", b"placeholder"]
+    assert response["accepted"] == 4
+
+
+@pytest.mark.asyncio
+async def test_upload_rejects_files_over_configured_size_limit(tmp_path, monkeypatch):
+    class FakeDocuments:
+        async def insert_one(self, item):
+            raise AssertionError("Oversized upload must not be recorded")
+
+    monkeypatch.setattr(documents_router, "documents", FakeDocuments())
+    monkeypatch.setattr(documents_router, "UPLOAD_DIR", tmp_path)
+    monkeypatch.setattr(documents_router, "MAX_UPLOAD_BYTES", 4)
+
+    with pytest.raises(HTTPException) as error:
+        await documents_router.upload([
+            UploadFile(filename="large.csv", file=BytesIO(b"12345"))
+        ])
+
+    assert error.value.status_code == 413
+    assert list(tmp_path.iterdir()) == []
 
 
 @pytest.mark.asyncio
