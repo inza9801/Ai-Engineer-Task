@@ -1,4 +1,4 @@
-# DocuNexus invoice evaluation fixtures
+# Care Guide invoice evaluation fixtures
 
 This is a synthetic, labeled dataset for later extraction, validation, duplicate,
 and failure-scenario evaluation. No application tests or Ollama processing are
@@ -28,8 +28,8 @@ To regenerate the files from the repository root, install the backend
 requirements and the XLS writer dependency, then run:
 
 ```powershell
-python -m pip install -r tests/fixtures/invoice_evaluation/generator-requirements.txt
-python tests/fixtures/invoice_evaluation/generate_dataset.py
+python -m pip install -r tests/invoice_evaluation/generator-requirements.txt
+python tests/invoice_evaluation/generate_dataset.py
 ```
 
 The fixtures are synthetic and intended for offline evaluation. `XLS` writer
@@ -42,7 +42,7 @@ With Ollama running, the configured model available, and Tesseract installed
 at the application's configured path, run this from the repository root:
 
 ```powershell
-python tests/fixtures/invoice_evaluation/evaluate_dataset.py
+python tests/invoice_evaluation/evaluate_dataset.py
 ```
 
 The runner first executes the automated pytest suite, then performs real OCR,

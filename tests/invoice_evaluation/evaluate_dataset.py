@@ -11,7 +11,7 @@ from decimal import Decimal
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
-REPO_ROOT = ROOT.parents[2]
+REPO_ROOT = ROOT.parents[1]
 BACKEND_ROOT = REPO_ROOT / "backend"
 TESTS_ROOT = REPO_ROOT / "tests"
 sys.path.insert(0, str(BACKEND_ROOT))

@@ -1,7 +1,7 @@
 # Invoice Dataset Evaluation
 
 - **Run time (UTC):** 2026-12-06T18:09:48.351263+00:00
-- **Dataset:** `docunexus-invoice-evaluation-v1`
+- **Dataset:** `care-guide-invoice-evaluation-v1`
 - **Extraction model:** `qwen2.5:3b`
 - **Automated tests:** PASS - 55 passed, 3 warnings in 13.13s
 

@@ -1,6 +1,6 @@
-# DocuNexus
+# Care Guide
 
-DocuNexus is a local document-intelligence workspace for PDF, image, Excel, and CSV invoice processing. It normalizes every supported format into one invoice schema, validates financial calculations dynamically, stores results in MongoDB, and supports keyword and semantic search.
+Care Guide is a local document-intelligence workspace for PDF, image, Excel, and CSV invoice processing. It normalizes every supported format into one invoice schema, validates financial calculations dynamically, stores results in MongoDB, and supports keyword and semantic search.
 
 ## Structure
 
@@ -98,7 +98,10 @@ must be running before starting the API and worker.
 ### MongoDB database and collections
 
 You do not need to create the database or collections manually. The root
-`.env.example` sets `MONGO_DB=DocXAi`; copying it to `.env` keeps that default.
+`.env.example` sets `MONGO_DB=Care_Guide` and the matching URI path
+`/Care_Guide`; copying it to `.env` keeps those defaults. The product name is
+“Care Guide,” while the MongoDB database uses `Care_Guide` because MongoDB
+database names cannot contain spaces.
 When the API starts, it creates the required indexes for the `documents`
 collection, and MongoDB creates the database and collection as needed.
 The `invoices` and `processing_history` collections are created automatically
@@ -111,8 +114,10 @@ The app uses these MongoDB collections:
 - `processing_history` - document processing events and errors
 
 To use a different database name, change `MONGO_DB` in the repository-root
-`.env` before starting the API and worker. The configured MongoDB user must be
-allowed to create collections and indexes.
+`.env` and set the matching database path in `MONGO_URI` before starting the
+API and worker. The configured MongoDB user must be allowed to create
+collections and indexes. Changing the database setting does not move data from
+an older database; migrate it and verify the new database before switching.
 
 ### Models used
 
@@ -299,4 +304,8 @@ Set-Location backend
 python -m pytest -q ..\tests
 ```
 
-ChromaDB's local persistent files are stored under `storage/chroma/` by default. Set `CHROMA_DIR` to override that location.
+ChromaDB's local persistent files are stored under `storage/Care Guide/` by
+default, using the `care_guide_invoice_search` collection. Set `CHROMA_DIR` to
+override that location. Semantic vectors are derived from MongoDB invoice
+records; if rebuilding the Chroma index, the app can recreate it during
+semantic search.

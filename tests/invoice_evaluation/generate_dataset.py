@@ -606,7 +606,7 @@ def build_manifest():
                 })
 
     return {
-        "dataset_id": "docunexus-invoice-evaluation-v1",
+        "dataset_id": "care-guide-invoice-evaluation-v1",
         "synthetic_data": True,
         "physical_document_count": len(DOCUMENTS),
         "successful_document_count": sum(

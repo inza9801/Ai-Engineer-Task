@@ -24,6 +24,11 @@ htmlcov/
 venv/
 env/
 
+# Keep only the invoice evaluation dataset tracked under tests/.
+/tests/*
+!/tests/invoice_evaluation/
+!/tests/invoice_evaluation/**
+
 # ==============================
 # Node.js / React / Vite
 # ==============================
@@ -46,6 +51,7 @@ mongod.log
 # ChromaDB persistent data
 # ==============================
 storage/chroma/
+storage/Care Guide/
 
 # ==============================
 # Uploaded documents (local data)

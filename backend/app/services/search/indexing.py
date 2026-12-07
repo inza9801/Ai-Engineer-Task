@@ -20,7 +20,7 @@ _client = chromadb.PersistentClient(
     settings=Settings(anonymized_telemetry=False),
 )
 _collection = _client.get_or_create_collection(
-    name="invoice_search",
+    name="care_guide_invoice_search",
     metadata={"hnsw:space": "cosine"},
 )
 _collection_lock = threading.RLock()

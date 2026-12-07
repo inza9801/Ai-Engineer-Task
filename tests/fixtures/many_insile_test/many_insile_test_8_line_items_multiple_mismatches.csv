@@ -1,9 +1,0 @@
-invoice_number,invoice_date,supplier_name,customer_name,currency,subtotal,tax,tax_rate,total,line_item_description,quantity,unit_price,line_amount
-MIT-CSV-008-ANOMALY,2026-03-05,Many Invoice CSV Testing Co.,Contoso Demonstration Buyer,USD,500.00,50.00,8%,560.00,Ergonomic Office Chair,2,25.00,50.00
-MIT-CSV-008-ANOMALY,2026-03-05,Many Invoice CSV Testing Co.,Contoso Demonstration Buyer,USD,500.00,50.00,8%,560.00,LED Desk Lamp,3,18.00,54.00
-MIT-CSV-008-ANOMALY,2026-03-05,Many Invoice CSV Testing Co.,Contoso Demonstration Buyer,USD,500.00,50.00,8%,560.00,USB-C Charging Cable,4,12.50,55.00
-MIT-CSV-008-ANOMALY,2026-03-05,Many Invoice CSV Testing Co.,Contoso Demonstration Buyer,USD,500.00,50.00,8%,560.00,Wireless Keyboard,1,120.00,120.00
-MIT-CSV-008-ANOMALY,2026-03-05,Many Invoice CSV Testing Co.,Contoso Demonstration Buyer,USD,500.00,50.00,8%,560.00,Notebook Pack,5,7.00,35.00
-MIT-CSV-008-ANOMALY,2026-03-05,Many Invoice CSV Testing Co.,Contoso Demonstration Buyer,USD,500.00,50.00,8%,560.00,Monitor Stand,2,42.00,84.00
-MIT-CSV-008-ANOMALY,2026-03-05,Many Invoice CSV Testing Co.,Contoso Demonstration Buyer,USD,500.00,50.00,8%,560.00,Desk Organizer,3,16.00,45.00
-MIT-CSV-008-ANOMALY,2026-03-05,Many Invoice CSV Testing Co.,Contoso Demonstration Buyer,USD,500.00,50.00,8%,560.00,Mouse Pad,4,9.00,36.00

@@ -73,7 +73,7 @@ async function api(path, options, timeoutMs = 15000) {
     }
     if (response.status === 401 && path !== "/api/auth/login") {
       csrfToken = "";
-      window.dispatchEvent(new Event("docunexus-session-expired"));
+      window.dispatchEvent(new Event("care-guide-session-expired"));
     }
     throw new ApiError(message, response.status);
   }
@@ -134,7 +134,7 @@ function App() {
       csrfToken = "";
       setUser(null);
     };
-    window.addEventListener("docunexus-session-expired", expireSession);
+    window.addEventListener("care-guide-session-expired", expireSession);
     api("/api/auth/me")
       .then(profile => {
         csrfToken = profile.csrf_token;
@@ -148,7 +148,7 @@ function App() {
       });
     return () => {
       active = false;
-      window.removeEventListener("docunexus-session-expired", expireSession);
+      window.removeEventListener("care-guide-session-expired", expireSession);
     };
   }, []);
 
@@ -203,9 +203,9 @@ function LoginScreen({ onLogin }) {
   return (
     <main className="login-page">
       <form className="login-card" onSubmit={submit}>
-        <span className="brand-mark">D</span>
+        <span className="brand-mark">C</span>
         <p className="eyebrow">ADMIN ACCESS</p>
-        <h1>Sign in to DocuNexus</h1>
+        <h1>Sign in to Care Guide</h1>
         <p className="login-description">This workspace is restricted to authorized administrators.</p>
         {error && <div className="login-error" role="alert">{error}</div>}
         <label>Admin username<input autoComplete="username" required maxLength={128} value={username} onChange={event => setUsername(event.target.value)} /></label>
@@ -421,8 +421,8 @@ function Workspace({ user, onLogout }) {
     <div className="app-shell">
       <aside className="sidebar">
         <a className="brand" href="#" onClick={event => event.preventDefault()}>
-          <span className="brand-mark">D</span>
-          <span className="brand-copy"><strong>DocuNexus</strong><small>Document intelligence</small></span>
+          <span className="brand-mark">C</span>
+          <span className="brand-copy"><strong>Care Guide</strong><small>Document intelligence</small></span>
         </a>
         <div className="side-label">WORKSPACE</div>
         <nav className="side-nav" aria-label="Workspace navigation">

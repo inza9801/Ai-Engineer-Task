@@ -23,8 +23,8 @@ from app.core.config import (
 )
 
 
-AUTH_COOKIE = "docunexus_session"
-CSRF_COOKIE = "docunexus_csrf"
+AUTH_COOKIE = "care_guide_session"
+CSRF_COOKIE = "care_guide_csrf"
 PASSWORD_HASH_ITERATIONS = 600_000
 LOGIN_WINDOW_SECONDS = 900
 LOGIN_FAILURE_LIMIT = 5
@@ -93,13 +93,13 @@ def validate_auth_configuration() -> None:
     try:
         parse_password_hash(ADMIN_PASSWORD_HASH)
     except (AttributeError, ValueError):
-        raise RuntimeError("ADMIN_PASSWORD_HASH is not a valid DocuNexus password hash.")
+        raise RuntimeError("ADMIN_PASSWORD_HASH is not a valid Care Guide password hash.")
 
 
 def create_session_token(username: str) -> str:
     now = int(time.time())
     payload = _b64encode(json.dumps({
-        "iss": "docunexus",
+        "iss": "care-guide",
         "sub": username,
         "role": "admin",
         "iat": now,
@@ -128,7 +128,7 @@ def verify_session_token(token: str) -> dict | None:
             return None
         claims = json.loads(_b64decode(payload))
         if (
-            claims.get("iss") != "docunexus"
+            claims.get("iss") != "care-guide"
             or claims.get("role") != "admin"
             or claims.get("sub") != ADMIN_USERNAME
             or not isinstance(claims.get("exp"), int)

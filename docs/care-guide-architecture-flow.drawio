@@ -4,8 +4,8 @@
       <root>
         <mxCell id="0"/>
         <mxCell id="1" parent="0"/>
-        <mxCell id="title" value="DocuNexus - Simple Architecture Flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#19365B;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="700" height="40" as="geometry"/></mxCell>
-        <mxCell id="note" value="Both MongoDB boxes represent collections in the same database." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#566579;" vertex="1" parent="1"><mxGeometry x="40" y="65" width="640" height="28" as="geometry"/></mxCell>
+        <mxCell id="title" value="Care Guide - Simple Architecture Flow" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=24;fontStyle=1;fontColor=#19365B;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="700" height="40" as="geometry"/></mxCell>
+        <mxCell id="note" value="MongoDB collections are stored in the Care_Guide database." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontSize=12;fontColor=#566579;" vertex="1" parent="1"><mxGeometry x="40" y="65" width="640" height="28" as="geometry"/></mxCell>
 
         <mxCell id="user" value="Admin user" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#7E94B5;fontSize=14;" vertex="1" parent="1"><mxGeometry x="40" y="230" width="140" height="65" as="geometry"/></mxCell>
         <mxCell id="web" value="Web app&lt;br&gt;React + Vite" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E8F0FE;strokeColor=#6C8EBF;fontSize=14;" vertex="1" parent="1"><mxGeometry x="250" y="220" width="180" height="85" as="geometry"/></mxCell>

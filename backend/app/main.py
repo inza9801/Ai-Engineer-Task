@@ -14,7 +14,7 @@ from app.routers.validation import router as invoices_router
 DEFAULT_DEV_ORIGINS = ["http://localhost:5173", "http://localhost:5174"]
 
 
-app = FastAPI(title="DocuNexus", version="1.0.0")
+app = FastAPI(title="Care Guide", version="1.0.0")
 app.add_middleware(
     CORSMiddleware,
     allow_origins=CORS_ORIGINS or DEFAULT_DEV_ORIGINS,
