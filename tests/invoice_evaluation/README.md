@@ -28,6 +28,7 @@ To regenerate the files from the repository root, install the backend
 requirements and the XLS writer dependency, then run:
 
 ```powershell
+python -m pip install -r backend/requirements.txt
 python -m pip install -r tests/invoice_evaluation/generator-requirements.txt
 python tests/invoice_evaluation/generate_dataset.py
 ```
