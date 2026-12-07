@@ -203,10 +203,12 @@ function LoginScreen({ onLogin }) {
   return (
     <main className="login-page">
       <form className="login-card" onSubmit={submit}>
-        <span className="brand-mark">C</span>
-        <p className="eyebrow">ADMIN ACCESS</p>
-        <h1>Sign in to Care Guide</h1>
-        <p className="login-description">This workspace is restricted to authorized administrators.</p>
+        <div className="login-branding">
+          <span className="brand-mark">C</span>
+          <p className="eyebrow">ADMIN ACCESS</p>
+          <h1>Sign in to Care Guide</h1>
+          <p className="login-description">This workspace is restricted to authorized administrators.</p>
+        </div>
         {error && <div className="login-error" role="alert">{error}</div>}
         <label>Admin username<input autoComplete="username" required maxLength={128} value={username} onChange={event => setUsername(event.target.value)} /></label>
         <label>Password<input autoComplete="current-password" type="password" required maxLength={1024} value={password} onChange={event => setPassword(event.target.value)} /></label>
