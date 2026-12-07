@@ -10,8 +10,15 @@ from fastapi import HTTPException, UploadFile
 from PIL import Image, ImageDraw
 from bson import ObjectId
 
+from app.core import config
 from app.routers import documents as documents_router
 from app.services import document_service, extraction_service, worker_service
+
+
+def test_tesseract_command_respects_explicit_configuration(monkeypatch):
+    monkeypatch.setenv("TESSERACT_CMD", r"C:\OCR\tesseract.exe")
+
+    assert config.find_tesseract_command() == r"C:\OCR\tesseract.exe"
 
 
 def test_read_pdf_uses_text_and_ocr_across_pages(tmp_path, monkeypatch):

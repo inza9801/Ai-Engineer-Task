@@ -1,4 +1,5 @@
 import os
+import shutil
 from pathlib import Path
 
 from dotenv import load_dotenv
@@ -29,3 +30,19 @@ AUTH_COOKIE_SECURE = os.getenv(
     "true" if APP_ENV == "production" else "false",
 ).strip().lower() == "true"
 MAX_UPLOAD_BYTES = int(os.getenv("MAX_UPLOAD_BYTES", str(100 * 1024 * 1024)))
+
+
+def find_tesseract_command() -> str:
+    configured = os.getenv("TESSERACT_CMD", "").strip()
+    if configured:
+        return configured
+    discovered = shutil.which("tesseract")
+    if discovered:
+        return discovered
+    windows_install = Path(r"C:\Program Files\Tesseract-OCR\tesseract.exe")
+    if windows_install.is_file():
+        return str(windows_install)
+    return "tesseract"
+
+
+TESSERACT_CMD = find_tesseract_command()

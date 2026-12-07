@@ -8,9 +8,10 @@ import pandas as pd
 import pytesseract
 from PIL import Image, ImageFilter, ImageOps
 
+from app.core.config import TESSERACT_CMD
 from app.schemas.invoice import Invoice, LineItem
 
-pytesseract.pytesseract.tesseract_cmd = r"C:\Program Files\Tesseract-OCR\tesseract.exe"
+pytesseract.pytesseract.tesseract_cmd = TESSERACT_CMD
 
 
 def decimal_value(value):
