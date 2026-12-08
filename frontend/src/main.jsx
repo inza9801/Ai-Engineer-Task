@@ -81,6 +81,7 @@ async function api(path, options, timeoutMs = 15000) {
 }
 
 function statusName(document) {
+  if (["queued", "processing"].includes(document.status)) return "awaiting_validation";
   if (document.validation_status) return document.validation_status;
   if (document.status === "manual_review" || document.status === "failed") return "requires_review";
   return "pending_review";
@@ -88,12 +89,14 @@ function statusName(document) {
 
 function StatusBadge({ value }) {
   const labels = {
+    awaiting_validation: "Awaiting validation",
     pending_review: "Ready for approval",
     requires_review: "Needs resolution",
     manual_review: "Needs resolution",
   };
   const label = labels[value] || (value || "queued").replaceAll("_", " ");
   const descriptions = {
+    awaiting_validation: "All pages and worksheets are still being checked; the review status is not final yet.",
     pending_review: "No validation issues were found; this invoice is ready for human approval.",
     requires_review: "Missing, uncertain, duplicate, or inconsistent values need resolution.",
     approved: "A human reviewer approved this invoice.",

@@ -142,6 +142,7 @@ h1 { color: var(--ink); font: 800 27px Manrope,sans-serif; letter-spacing: -.8px
 .badge-completed,.badge-approved { background: #e8f6ef; color: #21744f; }
 .badge-requires_review,.badge-manual_review { background: #fff0e2; color: #a95f1f; }
 .badge-pending_review { background: #eaf1f9; color: #28578f; }
+.badge-awaiting_validation { background: #eaf1f9; color: #28578f; }
 .badge-failed { background: #fff0ef; color: #b94d48; }
 .badge-processing,.badge-queued { background: #eaf1f9; color: #28578f; }
 .badge-deleting { background: #f0f2f6; color: #66738a; }
